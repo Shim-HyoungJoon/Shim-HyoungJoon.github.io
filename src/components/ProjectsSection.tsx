@@ -4,12 +4,12 @@ import { projectById, projects } from '../content/projects'
 import { projectsSection, ui } from '../content/site'
 import type { Project, ProjectId } from '../content/types'
 import { useLang } from '../lib/i18n'
-import { ProjectCardVisual } from './ProjectCardVisual'
+import { asset } from '../lib/url'
 
 type Props = {
   activeProjectId: ProjectId
   onSelectProject: (id: ProjectId) => void
-  onOpenDrawer: (id: ProjectId) => void
+  onOpenDetail: (id: ProjectId) => void
 }
 
 const aiProjects = projects.filter((p) => p.category === 'ai')
@@ -19,7 +19,7 @@ const orderedIds = projects.map((p) => p.id)
 export function ProjectsSection({
   activeProjectId,
   onSelectProject,
-  onOpenDrawer,
+  onOpenDetail,
 }: Props) {
   const { t } = useLang()
   const active = projectById(activeProjectId) ?? projects[0]
@@ -167,10 +167,32 @@ export function ProjectsSection({
             aria-labelledby={`proj-tab-${active.id}`}
             className="overflow-hidden rounded-2xl border border-slate-200 bg-white lg:col-span-8 xl:col-span-9"
           >
-            {/* Top wide visual preview */}
-            <div className="group aspect-[16/10] w-full overflow-hidden border-b border-slate-100 lg:aspect-auto lg:h-[340px] xl:h-[370px]">
-              <ProjectCardVisual id={active.id} />
-            </div>
+            {/* Top wide real running screenshot (clickable to open dedicated detail page) */}
+            <button
+              type="button"
+              onClick={() => onOpenDetail(active.id)}
+              aria-label={`${t(active.title)} — ${t(projectsSection.viewFull)}`}
+              className="group relative block aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-slate-100 bg-slate-50 text-left lg:aspect-auto lg:h-[340px] xl:h-[380px]"
+            >
+              {active.heroImage && (
+                <img
+                  key={active.heroImage.src}
+                  src={asset(active.heroImage.src)}
+                  alt={t(active.heroImage.alt)}
+                  loading="eager"
+                  decoding="async"
+                  className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.015] ${
+                    active.heroImage.fit === 'contain'
+                      ? 'object-contain bg-white p-2'
+                      : 'object-cover object-top'
+                  }`}
+                />
+              )}
+              <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-slate-900/85 px-3 py-1.5 text-[11.5px] font-semibold text-white opacity-0 shadow-sm backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                {t(projectsSection.viewFull)}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </button>
 
             {/* Body */}
             <div className="p-5 sm:p-6">
@@ -270,7 +292,7 @@ export function ProjectsSection({
 
                 <button
                   type="button"
-                  onClick={() => onOpenDrawer(active.id)}
+                  onClick={() => onOpenDetail(active.id)}
                   className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-accent-text"
                 >
                   <span>{t(projectsSection.viewFull)}</span>

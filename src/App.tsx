@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { projectById } from './content/projects'
 import { kdtPhases } from './content/kdt'
-import { ui } from './content/site'
+import { meta, profile, ui } from './content/site'
 import type { ProjectId } from './content/types'
 import { useLang } from './lib/i18n'
 import { readParam, writeParam } from './lib/url'
@@ -11,7 +11,7 @@ import { ProjectsSection } from './components/ProjectsSection'
 import { AboutSection } from './components/AboutApproach'
 import { KdtArchive } from './components/KdtArchive'
 import { ContactSection } from './components/ContactSection'
-import { ProjectDrawer } from './components/ProjectDrawer'
+import { ProjectDetailPage } from './components/ProjectDetailPage'
 
 function initialProject(): ProjectId | null {
   const id = readParam('project')
@@ -19,27 +19,49 @@ function initialProject(): ProjectId | null {
 }
 
 export default function App() {
-  const { t } = useLang()
+  const { lang, t } = useLang()
   const [activeProjectId, setActiveProjectId] = useState<ProjectId>(() => initialProject() ?? 'cuecraft')
-  const [drawerProjectId, setDrawerProjectId] = useState<ProjectId | null>(initialProject)
+  const [detailProjectId, setDetailProjectId] = useState<ProjectId | null>(initialProject)
   const [activePhase, setActivePhase] = useState<string>('agents')
   const [highlightedModule, setHighlightedModule] = useState<number | null>(null)
+  const homeScrollRef = useRef<number>(0)
+  const detailIdRef = useRef<ProjectId | null>(detailProjectId)
+  const pendingRestoreRef = useRef<boolean>(false)
+  detailIdRef.current = detailProjectId
 
-  const openDrawer = useCallback((id: ProjectId) => {
+  const openDetail = useCallback((id: ProjectId) => {
+    // Capture Home scroll synchronously BEFORE resetting scrollY to 0
+    if (!detailIdRef.current) {
+      homeScrollRef.current = window.scrollY
+    }
+    pendingRestoreRef.current = false
     setActiveProjectId(id)
-    setDrawerProjectId(id)
+    setDetailProjectId(id)
     writeParam('project', id, 'push')
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [])
 
-  const selectProjectInDrawer = useCallback((id: ProjectId) => {
+  const selectProjectInDetail = useCallback((id: ProjectId) => {
+    pendingRestoreRef.current = false
     setActiveProjectId(id)
-    setDrawerProjectId(id)
+    setDetailProjectId(id)
     writeParam('project', id, 'replace')
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [])
 
-  const closeDrawer = useCallback(() => {
-    setDrawerProjectId(null)
+  const backToHome = useCallback((targetSection?: string) => {
+    pendingRestoreRef.current = !targetSection
+    setDetailProjectId(null)
     writeParam('project', null, 'replace')
+    if (targetSection) {
+      window.requestAnimationFrame(() => {
+        if (targetSection === 'top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        } else {
+          document.getElementById(targetSection)?.scrollIntoView({ behavior: 'smooth' })
+        }
+      })
+    }
   }, [])
 
   // Jump from KDT bridge chips cleanly to #projects and select the target tab
@@ -51,11 +73,41 @@ export default function App() {
     })
   }, [])
 
+  // Sync document.title with active detail page or Home
+  useEffect(() => {
+    if (detailProjectId) {
+      const proj = projectById(detailProjectId)
+      if (proj) {
+        document.title = `${proj.title[lang]} — ${profile.name[lang]} · ${profile.role}`
+        return
+      }
+    }
+    document.title = meta.title[lang]
+  }, [detailProjectId, lang])
+
+  // Restore saved Home scroll cleanly right after Home DOM commits
+  useEffect(() => {
+    if (!detailProjectId && pendingRestoreRef.current) {
+      pendingRestoreRef.current = false
+      const y = homeScrollRef.current
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior })
+      })
+    }
+  }, [detailProjectId])
+
   useEffect(() => {
     const onPop = () => {
       const id = projectById(readParam('project'))?.id ?? null
-      setDrawerProjectId(id)
-      if (id) setActiveProjectId(id)
+      if (id) {
+        pendingRestoreRef.current = false
+        setActiveProjectId(id)
+        setDetailProjectId(id)
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+      } else {
+        pendingRestoreRef.current = true
+        setDetailProjectId(null)
+      }
     }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
@@ -83,30 +135,34 @@ export default function App() {
         {t(ui.skip)}
       </a>
 
-      <Header />
+      <Header onNavigateHome={detailProjectId ? backToHome : undefined} />
 
       <main id="main">
-        <Hero />
-        <ProjectsSection
-          activeProjectId={activeProjectId}
-          onSelectProject={setActiveProjectId}
-          onOpenDrawer={openDrawer}
-        />
-        <AboutSection onOpenProject={openDrawer} onJumpToKdt={jumpToKdt} />
-        <KdtArchive
-          activePhase={activePhase}
-          onSelectPhase={setActivePhase}
-          highlightedModule={highlightedModule}
-          onJumpToProject={jumpToProject}
-        />
-        <ContactSection />
+        {detailProjectId ? (
+          <ProjectDetailPage
+            projectId={detailProjectId}
+            onBack={() => backToHome()}
+            onSelect={selectProjectInDetail}
+          />
+        ) : (
+          <>
+            <Hero />
+            <ProjectsSection
+              activeProjectId={activeProjectId}
+              onSelectProject={setActiveProjectId}
+              onOpenDetail={openDetail}
+            />
+            <AboutSection onOpenProject={openDetail} onJumpToKdt={jumpToKdt} />
+            <KdtArchive
+              activePhase={activePhase}
+              onSelectPhase={setActivePhase}
+              highlightedModule={highlightedModule}
+              onJumpToProject={jumpToProject}
+            />
+            <ContactSection />
+          </>
+        )}
       </main>
-
-      <ProjectDrawer
-        projectId={drawerProjectId}
-        onClose={closeDrawer}
-        onSelect={selectProjectInDrawer}
-      />
     </div>
   )
 }

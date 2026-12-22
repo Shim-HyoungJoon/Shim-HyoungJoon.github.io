@@ -37,10 +37,9 @@ export function LangProvider({ children }: { children: ReactNode }) {
     writeParam('lang', l, 'replace')
   }, [])
 
-  // Keep document metadata in sync (OG tags stay static in index.html for scrapers).
+  // Keep document lang/description in sync (document.title is managed by App.tsx; OG tags stay static).
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = meta.title[lang]
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description[lang])
   }, [lang])
 

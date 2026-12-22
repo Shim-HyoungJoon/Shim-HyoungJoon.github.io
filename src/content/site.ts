@@ -48,8 +48,8 @@ export const projectsSection = {
     en: 'Select any of the six pinned projects to preview highlights, roles and verified metrics.',
   } satisfies L10n,
   viewFull: {
-    ko: '상세 아키텍처 · 전체 보기',
-    en: 'View full case study & architecture',
+    ko: '상세 페이지 보기',
+    en: 'Open full project page',
   } satisfies L10n,
   filters: {
     all: { ko: '전체', en: 'All' },
@@ -119,6 +119,15 @@ export const ui = {
   } satisfies Record<string, L10n>,
   skip: { ko: '본문으로 건너뛰기', en: 'Skip to content' } satisfies L10n,
   langLabel: { ko: '언어 선택', en: 'Language' } satisfies L10n,
+  backToProjects: { ko: '프로젝트 목록으로', en: 'Back to projects' } satisfies L10n,
+  backToPortfolio: { ko: '전체 포트폴리오로 돌아가기', en: 'Back to portfolio' } satisfies L10n,
+  zoomImage: { ko: '확대해서 보기', en: 'Click to enlarge' } satisfies L10n,
+  liveCapture: { ko: '실제 실행 화면', en: 'Live capture' } satisfies L10n,
+  storySections: {
+    problemBuilt: { ko: '01 · 문제 & 내가 구현한 것', en: '01 · Problem & What I Built' },
+    archGuardrails: { ko: '02 · 시스템 아키텍처 & 가드레일', en: '02 · Architecture & Guardrails' },
+    results: { ko: '03 · 검증 결과 & 성과', en: '03 · Verified Results' },
+  } satisfies Record<string, L10n>,
 }
 
 export const contact = {

@@ -31,6 +31,12 @@ export type ProjectImage = {
   tall?: boolean
 }
 
+export type StoryPlacement = 'built' | 'architecture' | 'results'
+
+export type StoryImage = ProjectImage & {
+  placement: StoryPlacement
+}
+
 export type Project = {
   id: ProjectId
   category: Category
@@ -50,6 +56,10 @@ export type Project = {
   architecture: L10n
   guardrails: L10n[]
   metrics: Metric[]
+  /** Real running main screenshot displayed as thumbnail & detail page hero. */
+  heroImage?: ProjectImage
+  /** Real running screenshots / charts woven directly into the narrative sections. */
+  storyImages?: StoryImage[]
   images: ProjectImage[]
   schematic?: 'cuecraft-ui' | 'orbit-a04'
   icon?: string

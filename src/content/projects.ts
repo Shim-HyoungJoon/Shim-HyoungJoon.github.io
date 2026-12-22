@@ -91,6 +91,27 @@ export const projects: Project[] = [
       { value: '2-tier', label: { ko: 'CPU 웹 + 온디맨드 L4 GPU', en: 'CPU web + on-demand L4 GPU' }, scope: 'personal' },
       { value: '3-tier', label: { ko: 'KO→EN 번역 폴백', en: 'KO→EN translation fallback' }, scope: 'personal' },
     ],
+    heroImage: {
+      src: 'images/captures/cuecraft-main.webp',
+      alt: { ko: 'CueCraft Studio 메인 워크스페이스 실제 실행 화면', en: 'CueCraft Studio live main workspace' },
+      caption: {
+        ko: '실제 실행 화면 — 사운드 셋 계보 트리, AI 자동 모델 선택·예상 비용 가드레일(Dry-run Quote), 실시간 48kHz 파형 편집기.',
+        en: 'Live capture — sound-set lineage tree, AI auto-routing with dry-run cost guardrail, and live 48kHz waveform editor.',
+      },
+      fit: 'cover',
+    },
+    storyImages: [
+      {
+        placement: 'built',
+        src: 'images/captures/cuecraft-dsp.webp',
+        alt: { ko: 'CueCraft Studio 비파괴 EQ 및 DSP QA 화면', en: 'CueCraft Studio non-destructive EQ and DSP QA view' },
+        caption: {
+          ko: '비파괴 실시간 바이쿼드 EQ 커브, 승인/반려 기반 취향 피드백, True Peak·LUFS·6밴드 QA 통과 및 Unity 프로젝트 내보내기 화면.',
+          en: 'Non-destructive live biquad EQ curve, approval/tag preference feedback, True Peak / LUFS / 6-band QA pass, and Unity folder export.',
+        },
+        fit: 'cover',
+      },
+    ],
     images: [],
     schematic: 'cuecraft-ui',
     icon: 'images/cuecraft-icon.webp',
@@ -179,6 +200,27 @@ export const projects: Project[] = [
       { value: 'A04', label: { ko: '테스트 에이전트 전체 담당', en: 'test agent, end to end' }, scope: 'personal' },
       { value: '6 + 4', label: { ko: '에이전트 + 승인 게이트', en: 'agents + approval gates' }, scope: 'team' },
       { value: '45', label: { ko: 'FastAPI 엔드포인트', en: 'FastAPI endpoints' }, scope: 'team' },
+    ],
+    heroImage: {
+      src: 'images/captures/orbit-main.webp',
+      alt: { ko: 'Orbit 6단계 멀티 에이전트 파이프라인 실제 실행 화면', en: 'Orbit live 6-stage multi-agent pipeline' },
+      caption: {
+        ko: '실제 실행 화면 — 6단계 멀티 에이전트 파이프라인(기획→화면 설계→개발→테스트→QA→배포) 및 확정 기획서 v2 (PDF 내보내기 포함).',
+        en: 'Live capture — 6-stage multi-agent pipeline (Plan → Design → Dev → Test → QA → Deploy) and confirmed Planning Brief v2 with PDF export.',
+      },
+      fit: 'cover',
+    },
+    storyImages: [
+      {
+        placement: 'built',
+        src: 'images/captures/orbit-a04.webp',
+        alt: { ko: 'Orbit A04 테스트 에이전트 실제 실행 화면', en: 'Orbit live A04 Test Agent screen' },
+        caption: {
+          ko: '직접 구현한 A04 테스트 에이전트 화면 — 1차 실패(AC-002-01) → 2차 전체 통과(8/8) 완료 조건 검증표 및 AST 병합·JUnit XML Q&A.',
+          en: 'Owned A04 Test Agent screen — Round 1 fail (AC-002-01) to Round 2 8/8 pass acceptance-criteria matrix with AST-merge & JUnit XML Q&A.',
+        },
+        fit: 'cover',
+      },
     ],
     images: [],
     schematic: 'orbit-a04',
@@ -274,8 +316,38 @@ export const projects: Project[] = [
       },
     ],
     icon: 'images/midterm-logo.png',
-    images: [
+    heroImage: {
+      src: 'images/captures/midterm-main.webp',
+      alt: { ko: '너의 악성코드가 보여 PE 정적 분석 시작 화면', en: 'I Can See Your Malware live static PE entry screen' },
+      caption: {
+        ko: '실제 실행 화면 — PE 파일 정적 분석 시작 화면(단일 파일/폴더 일괄 분석 진입 및 PE 헤더·XGBoost 파이프라인 안내).',
+        en: 'Live capture — static PE analysis entry screen with single-file & folder batch scan and pipeline overview.',
+      },
+      fit: 'contain',
+    },
+    storyImages: [
       {
+        placement: 'built',
+        src: 'images/captures/midterm-result.webp',
+        alt: { ko: 'PE 파일 단일 분석 결과 화면', en: 'Single-file PE analysis result screen' },
+        caption: {
+          ko: '단일 PE 파일 분석 결과 — PE 구조 검증, 1차 XGBoost 악성 확률(99.42%), 2차 MalConv2 계열 분류(ransomware 94.18%).',
+          en: 'Single-file result — PE header check, Stage-1 XGBoost malware score (99.42%), and Stage-2 MalConv2 family classification (ransomware 94.18%).',
+        },
+        fit: 'contain',
+      },
+      {
+        placement: 'architecture',
+        src: 'images/captures/midterm-advice.webp',
+        alt: { ko: 'Gemini Flash-Lite 보안 조언 탭 화면', en: 'Gemini Flash-Lite security advice tab' },
+        caption: {
+          ko: 'Gemini Flash-Lite AI 보안 조언 탭 — 원본 바이너리는 전송하지 않고 분류 메타데이터만으로 점검·예방·대응 가이드를 생성합니다.',
+          en: 'Gemini Flash-Lite security advice tab — privacy-preserving guidance generated from classification metadata only.',
+        },
+        fit: 'contain',
+      },
+      {
+        placement: 'results',
         src: 'images/midterm-stage1-confusion.png',
         alt: { ko: 'Stage 1 XGBoost 3-way 테스트 혼동 행렬', en: 'Stage-1 XGBoost 3-way test confusion matrix' },
         caption: {
@@ -285,6 +357,7 @@ export const projects: Project[] = [
         fit: 'contain',
       },
       {
+        placement: 'results',
         src: 'images/midterm-stage1-roc-pr.png',
         alt: { ko: 'Stage 1 XGBoost ROC 및 Precision-Recall 곡선', en: 'Stage-1 XGBoost ROC and Precision-Recall curves' },
         caption: {
@@ -294,6 +367,7 @@ export const projects: Project[] = [
         fit: 'contain',
       },
     ],
+    images: [],
   },
   {
     id: 'pingu-ball',
@@ -363,8 +437,28 @@ export const projects: Project[] = [
       { value: '54.3%', label: { ko: '튜토리얼 2 복구 PPO 평균 성공률', en: 'Tutorial 2 recovery PPO, avg success' }, scope: 'team' },
       { value: '29.3 → 15.2ms', label: { ko: '스테이지 12 평균 프레임 시간', en: 'Stage 12 avg frame time' }, scope: 'team' },
     ],
-    images: [
+    heroImage: {
+      src: 'images/captures/pingu-main.webp',
+      alt: { ko: 'Pingu Ball Stage 06 실제 Pygame 실행 화면', en: 'Pingu Ball Stage 06 live Pygame capture' },
+      caption: {
+        ko: '실제 Pygame 실행 화면 — Stage 06(태양 사이로): 2D 물리·이동 발판·점프/가속 블록 및 HUD.',
+        en: 'Live Pygame capture — Stage 06: 2D physics, moving platforms, jump/launch blocks, hazards, and HUD.',
+      },
+      fit: 'cover',
+    },
+    storyImages: [
       {
+        placement: 'built',
+        src: 'images/captures/pingu-gameplay.webp',
+        alt: { ko: 'Pingu Ball PPO 강화학습 AI 자율 플레이 화면', en: 'Pingu Ball live PPO AI autonomous run' },
+        caption: {
+          ko: 'PPO 강화학습 AI 에이전트 자율 플레이 화면(Tutorial 05) — 120Hz 물리, 실시간 행동 결정, 누적 보상(+30.0) 및 구간 완료 텔레메트리 HUD.',
+          en: 'Live PPO reinforcement-learning autonomous run (Tutorial 05) — 120Hz physics with real-time action, cumulative reward (+30.0), and section-clear telemetry HUD.',
+        },
+        fit: 'cover',
+      },
+      {
+        placement: 'results',
         src: 'images/pingu-rl-comparison.png',
         alt: { ko: 'A2C와 PPO 100 에피소드 성공률 및 보상 비교 차트', en: 'A2C vs PPO 100-episode success and reward comparison chart' },
         caption: {
@@ -374,6 +468,7 @@ export const projects: Project[] = [
         fit: 'contain',
       },
       {
+        placement: 'results',
         src: 'images/pingu-rl-recovery.png',
         alt: { ko: '튜토리얼 2·4 PPO 복구 실험 성공률 차트', en: 'Tutorial 2 and 4 PPO recovery experiment chart' },
         caption: {
@@ -382,22 +477,8 @@ export const projects: Project[] = [
         },
         fit: 'contain',
       },
-      {
-        src: 'images/pingu-stage-01.webp',
-        alt: { ko: 'Pingu Ball 스테이지 1 인게임 화면', en: 'Pingu Ball Stage 1 in-game screenshot' },
-        caption: {
-          ko: '인게임 스테이지 1 — 공, 가시, 점프 블록, 수집 아이템과 이글루 목표 지점.',
-          en: 'In-game Stage 1 — ball, spikes, launch blocks, collectibles and the igloo goal.',
-        },
-        fit: 'cover',
-      },
-      {
-        src: 'images/pingu-title.webp',
-        alt: { ko: 'Pingu Ball 타이틀 화면', en: 'Pingu Ball title screen' },
-        caption: { ko: '게임 타이틀 화면(핑구볼).', en: 'Game title screen (Pingu Ball).' },
-        fit: 'cover',
-      },
     ],
+    images: [],
   },
 
   // ──────────────────────────────── Full-stack ────────────────────────────────
@@ -442,18 +523,38 @@ export const projects: Project[] = [
       { ko: 'HttpOnly 쿠키 기반 토큰 갱신 (팀 시스템)', en: 'HttpOnly-cookie token refresh (team system)' },
     ],
     metrics: [],
-    images: [
+    heroImage: {
+      src: 'images/captures/potato-main.webp',
+      alt: { ko: '감자나라 메인 홈 실제 실행 화면', en: 'Potato Land live home screen' },
+      caption: {
+        ko: '실제 실행 화면 — 감자나라 메인 홈: 마스코트 히어로 배너, 중고거래·경매장 진입 및 인기순 카드 그리드.',
+        en: 'Live capture — Potato Land home screen with mascot hero banner, marketplace & auction entry points, and popular listings.',
+      },
+      fit: 'cover',
+    },
+    storyImages: [
       {
-        src: 'images/potato-ui.webp',
-        alt: { ko: '감자나라 중고거래 Figma UI 화면', en: 'Potato Land secondhand trading Figma UI screen' },
+        placement: 'built',
+        src: 'images/captures/potato-search.webp',
+        alt: { ko: '감자나라 중고거래 탐색·검색 화면', en: 'Potato Land used-goods search screen' },
         caption: {
-          ko: '담당한 중고거래 화면 Figma 시안 — 검색바, 카테고리 필터, 4열 상품 그리드.',
-          en: 'Figma screen for my owned secondhand-trading module — search bar, category filters and 4-column grid.',
+          ko: '직접 구현한 중고거래 탐색·검색 화면 — 키워드 검색, 카테고리 필터, 정렬 및 상태 배지 카드 목록.',
+          en: 'Owned secondhand marketplace search screen — keyword search, category filter pills, sorting, and live status badge cards.',
         },
         fit: 'cover',
-        tall: true,
       },
       {
+        placement: 'built',
+        src: 'images/captures/potato-detail.webp',
+        alt: { ko: '감자나라 상품 상세 화면', en: 'Potato Land listing detail screen' },
+        caption: {
+          ko: '상품 상세 화면 — 다중 이미지 갤러리, 상품 상태·희망 거래 장소, 판매자 평점, 찜 토글 및 채팅 진입.',
+          en: 'Listing detail screen — multi-image gallery, item condition & meetup location, seller rating card, favorite toggle, and chat CTA.',
+        },
+        fit: 'cover',
+      },
+      {
+        placement: 'architecture',
         src: 'images/potato-erd.webp',
         alt: { ko: '감자나라 PostgreSQL 13개 테이블 ERD', en: 'Potato Land 13-table PostgreSQL ERD' },
         caption: {
@@ -463,6 +564,7 @@ export const projects: Project[] = [
         fit: 'contain',
       },
     ],
+    images: [],
     refactorPlanned: true,
   },
   {
@@ -506,6 +608,27 @@ export const projects: Project[] = [
       { ko: '계층 분리로 인증 · 검증 로직을 middleware에 모음', en: 'Layering keeps auth and validation in middleware' },
     ],
     metrics: [],
+    heroImage: {
+      src: 'images/captures/outstagram-main.webp',
+      alt: { ko: 'Outstagram /main 피드 실제 실행 화면', en: 'Outstagram live /main feed prototype' },
+      caption: {
+        ko: '실제 실행 화면 (기능 우선 프로토타입 · 스타일 리팩토링 예정) — 검색·정렬·JWT 인증 헤더 및 GET /api/posts 연동 목록.',
+        en: 'Live capture (functionality-first prototype, pre-styling refactor) — search, sort, JWT nav, and GET /api/posts feed.',
+      },
+      fit: 'contain',
+    },
+    storyImages: [
+      {
+        placement: 'built',
+        src: 'images/captures/outstagram-mypage.webp',
+        alt: { ko: 'Outstagram /mypage 실제 실행 화면', en: 'Outstagram live /mypage screen' },
+        caption: {
+          ko: '직접 구현한 /mypage 화면 (기능 우선 프로토타입) — GET /api/users/me 프로필 조회, 내 게시물/북마크 탭 전환, 정보 수정·회원탈퇴 연동.',
+          en: 'Owned /mypage view (functionality-first prototype) — GET /api/users/me profile data, My Posts / Bookmarks tabs, and edit / delete flows.',
+        },
+        fit: 'contain',
+      },
+    ],
     images: [],
     refactorPlanned: true,
   },
