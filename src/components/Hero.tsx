@@ -11,14 +11,14 @@ export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="border-b border-slate-100">
       <div className="mx-auto max-w-5xl px-5 pb-8 pt-9 sm:px-8 sm:pb-9 sm:pt-11">
-        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
-          <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 sm:h-[112px] sm:w-[112px]">
+        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8 md:gap-10">
+          <div className="h-40 w-32 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-xs sm:h-[200px] sm:w-[160px] md:h-[220px] md:w-[176px]">
             <img
               src={asset(profile.photo)}
               alt={`${t(profile.name)} — ${profile.role}`}
               width={708}
               height={944}
-              className="h-full w-full object-cover object-[50%_18%]"
+              className="h-full w-full object-cover object-[50%_15%]"
               loading="eager"
               decoding="async"
             />
