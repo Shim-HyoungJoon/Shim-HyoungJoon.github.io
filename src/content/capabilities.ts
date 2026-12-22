@@ -10,36 +10,33 @@ export type SkillGroup = { id: string; title: L10n; skills: Skill[] }
 export const skillGroups: SkillGroup[] = [
   {
     id: 'agentic',
-    title: { ko: '에이전트 · LLM 시스템', en: 'Agentic & LLM systems' },
+    title: { ko: 'AI · 에이전트', en: 'AI & Agents' },
     skills: [
       { name: 'MCP server design', evidence: [{ project: 'cuecraft' }, { project: 'orbit' }] },
       { name: 'LangGraph', evidence: [{ project: 'orbit' }, { kdt: 14 }] },
-      { name: 'Multi-LLM routing & fallback', evidence: [{ project: 'cuecraft' }, { project: 'orbit' }] },
-      { name: 'RAG · ChromaDB · Text-to-SQL', evidence: [{ kdt: 14 }] },
+      { name: 'Multi-LLM routing', evidence: [{ project: 'cuecraft' }, { project: 'orbit' }] },
+      { name: 'RAG · ChromaDB', evidence: [{ kdt: 14 }] },
       { name: 'LangChain', evidence: [{ project: 'orbit' }, { kdt: 14 }] },
-      { name: 'AI coding-agent rules', evidence: [{ kdt: 9 }] },
     ],
   },
   {
     id: 'ml',
-    title: { ko: 'ML · 딥러닝', en: 'ML & deep learning' },
+    title: { ko: 'ML · 딥러닝', en: 'ML & DL' },
     skills: [
       { name: 'XGBoost', evidence: [{ project: 'malware' }] },
       { name: 'PyTorch', evidence: [{ project: 'cuecraft' }, { kdt: 10 }] },
-      { name: 'Gymnasium · Stable-Baselines3 · PPO', evidence: [{ project: 'pingu-ball' }, { kdt: 13 }] },
+      { name: 'Gymnasium · SB3 · PPO', evidence: [{ project: 'pingu-ball' }, { kdt: 13 }] },
       { name: 'YOLOv11 · OpenCV', evidence: [{ kdt: 11 }] },
-      { name: 'Diffusion audio · CLAP', evidence: [{ project: 'cuecraft' }] },
-      { name: 'Transformers · NLP', evidence: [{ kdt: 12 }] },
+      { name: 'Diffusion Audio · CLAP', evidence: [{ project: 'cuecraft' }] },
     ],
   },
   {
     id: 'backend',
-    title: { ko: '백엔드 · 인프라', en: 'Backend & infrastructure' },
+    title: { ko: '백엔드 · 인프라', en: 'Backend & Infra' },
     skills: [
-      { name: 'FastAPI', evidence: [{ project: 'cuecraft' }, { project: 'malware' }, { kdt: 1 }] },
-      { name: 'Modal serverless GPU', evidence: [{ project: 'cuecraft' }] },
-      { name: 'Docker sandboxing', evidence: [{ project: 'orbit' }] },
-      { name: 'pytest · Playwright', evidence: [{ project: 'orbit' }] },
+      { name: 'FastAPI', evidence: [{ project: 'cuecraft' }, { project: 'malware' }] },
+      { name: 'Modal (CPU/L4 GPU)', evidence: [{ project: 'cuecraft' }] },
+      { name: 'Docker · pytest · Playwright', evidence: [{ project: 'orbit' }] },
       { name: 'SQLite · MySQL', evidence: [{ project: 'cuecraft' }, { kdt: 3 }] },
       { name: 'PostgreSQL · Redis', evidence: [{ project: 'potato-land' }], viaTeam: true },
       { name: 'Node.js · Express', evidence: [{ project: 'outstagram' }, { kdt: 7 }] },
@@ -47,9 +44,9 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'frontend',
-    title: { ko: '프론트엔드 · 디자인', en: 'Frontend & design' },
+    title: { ko: '프론트엔드 · UI', en: 'Frontend & UI' },
     skills: [
-      { name: 'React · Vite', evidence: [{ project: 'outstagram' }, { project: 'potato-land' }, { kdt: 8 }] },
+      { name: 'React · Vite', evidence: [{ project: 'outstagram' }, { project: 'potato-land' }] },
       { name: 'Next.js · TypeScript', evidence: [{ kdt: 9 }] },
       { name: 'Web Audio API', evidence: [{ project: 'cuecraft' }] },
       { name: 'UI design · Figma', evidence: [{ project: 'potato-land' }, { project: 'outstagram' }] },

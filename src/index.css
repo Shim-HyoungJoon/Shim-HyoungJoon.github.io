@@ -1,41 +1,24 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-paper: #f3f0e8;
-  --color-surface: #f9f7f1;
-  --color-tint: #eae5d9;
-  --color-ink: #15140f;
-  --color-ink-muted: #524f46;
-  --color-rule: #d5cfc1;
-  --color-rule-strong: #b9b19f;
-  --color-signal: #e4572e;
-  --color-signal-text: #b23a12;
-  --color-signal-soft: #f7e4dc;
-
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'Pretendard Variable', Pretendard, ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-accent: #2563eb;
+  --color-accent-text: #1d4ed8;
+  --color-accent-soft: #eff6ff;
 }
 
 :root {
-  --paper: #f3f0e8;
-  --surface: #f9f7f1;
-  --tint: #eae5d9;
-  --ink: #15140f;
-  --ink-muted: #524f46;
-  --rule: #d5cfc1;
-  --rule-strong: #b9b19f;
-  --signal: #e4572e;
-  --signal-text: #b23a12;
-  --signal-soft: #f7e4dc;
   color-scheme: light;
 }
 
 html {
-  background-color: var(--paper);
-  color: var(--ink);
+  background-color: #ffffff;
+  color: #0f172a;
   font-family: var(--font-sans);
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -46,84 +29,22 @@ html:lang(ko) {
 }
 
 body {
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(to right, rgba(21, 20, 15, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(21, 20, 15, 0.032) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: -1px -1px;
+  background-color: #ffffff;
   min-height: 100vh;
   overflow-x: clip;
 }
 
 ::selection {
-  background-color: var(--signal-soft);
-  color: var(--ink);
+  background-color: #dbeafe;
+  color: #0f172a;
 }
 
-/* Accessible focus ring using the AA-safe accent */
 :focus-visible {
-  outline: 2px solid var(--signal-text);
+  outline: 2px solid #1d4ed8;
   outline-offset: 2px;
-  border-radius: 3px;
+  border-radius: 6px;
 }
 
-/* Corner crop marks for drafting-sheet frames */
-.crop-frame {
-  position: relative;
-}
-.crop-frame::before,
-.crop-frame::after {
-  content: '';
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  pointer-events: none;
-  border-color: var(--ink);
-  border-style: solid;
-  opacity: 0.45;
-}
-.crop-frame::before {
-  top: -1px;
-  left: -1px;
-  border-width: 1.5px 0 0 1.5px;
-}
-.crop-frame::after {
-  bottom: -1px;
-  right: -1px;
-  border-width: 0 1.5px 1.5px 0;
-}
-
-/* Stroke-draw animation for the hero SVG signal path */
-@keyframes signal-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes signal-pulse {
-  0%, 100% {
-    opacity: 0.9;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-
-.signal-line {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: signal-draw 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.signal-dot {
-  animation: signal-pulse 2.2s ease-in-out infinite;
-}
-
-/* Subtle drawer enter */
 @keyframes drawer-in-right {
   from {
     transform: translateX(28px);
@@ -136,8 +57,12 @@ body {
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .drawer-panel {
@@ -145,10 +70,9 @@ body {
 }
 
 .drawer-backdrop {
-  animation: fade-in 0.18s ease-out both;
+  animation: fade-in 0.16s ease-out both;
 }
 
-/* Tabular numerals for aligned specs and metrics */
 .tnum {
   font-variant-numeric: tabular-nums;
 }
@@ -157,8 +81,6 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .signal-line,
-  .signal-dot,
   .drawer-panel,
   .drawer-backdrop {
     animation: none !important;

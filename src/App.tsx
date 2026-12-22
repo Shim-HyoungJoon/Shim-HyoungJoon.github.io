@@ -7,10 +7,9 @@ import { useLang } from './lib/i18n'
 import { readParam, writeParam } from './lib/url'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
-import { AboutApproach } from './components/AboutApproach'
 import { ProjectsSection } from './components/ProjectsSection'
+import { AboutSection } from './components/AboutApproach'
 import { KdtArchive } from './components/KdtArchive'
-import { CapabilitiesSection } from './components/CapabilitiesSection'
 import { ContactSection } from './components/ContactSection'
 import { ProjectDrawer } from './components/ProjectDrawer'
 
@@ -22,7 +21,7 @@ function initialProject(): ProjectId | null {
 export default function App() {
   const { t } = useLang()
   const [selectedProject, setSelectedProject] = useState<ProjectId | null>(initialProject)
-  const [openPhases, setOpenPhases] = useState<Record<string, boolean>>({ agents: true })
+  const [activePhase, setActivePhase] = useState<string>('agents')
   const [highlightedModule, setHighlightedModule] = useState<number | null>(null)
 
   const openProject = useCallback((id: ProjectId) => {
@@ -40,7 +39,6 @@ export default function App() {
     writeParam('project', null, 'replace')
   }, [])
 
-  // Browser Back / Forward support for ?project=:id without touching scroll position
   useEffect(() => {
     const onPop = () => {
       const id = readParam('project')
@@ -50,15 +48,9 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
-  const togglePhase = useCallback((id: string) => {
-    setOpenPhases((prev) => ({ ...prev, [id]: !prev[id] }))
-  }, [])
-
   const jumpToKdt = useCallback((moduleNumber: number) => {
     const phase = kdtPhases.find((p) => p.modules.some((m) => m.n === moduleNumber))
-    if (phase) {
-      setOpenPhases((prev) => ({ ...prev, [phase.id]: true }))
-    }
+    if (phase) setActivePhase(phase.id)
     setHighlightedModule(moduleNumber)
     window.setTimeout(() => {
       document.getElementById(`kdt-mod-${moduleNumber}`)?.scrollIntoView({
@@ -66,14 +58,14 @@ export default function App() {
         block: 'center',
       })
     }, 60)
-    window.setTimeout(() => setHighlightedModule(null), 2600)
+    window.setTimeout(() => setHighlightedModule(null), 2400)
   }, [])
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white text-slate-900">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-slate-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         {t(ui.skip)}
       </a>
@@ -82,14 +74,13 @@ export default function App() {
 
       <main id="main">
         <Hero />
-        <AboutApproach onOpenProject={openProject} />
         <ProjectsSection onOpenProject={openProject} />
+        <AboutSection onOpenProject={openProject} onJumpToKdt={jumpToKdt} />
         <KdtArchive
-          openPhases={openPhases}
-          onTogglePhase={togglePhase}
+          activePhase={activePhase}
+          onSelectPhase={setActivePhase}
           highlightedModule={highlightedModule}
         />
-        <CapabilitiesSection onOpenProject={openProject} onJumpToKdt={jumpToKdt} />
         <ContactSection />
       </main>
 

@@ -1,122 +1,80 @@
-import { ArrowRight } from 'lucide-react'
-import { hero, profile, ui } from '../content/site'
+import { Mail, NotebookPen } from 'lucide-react'
+import { hero, profile } from '../content/site'
 import { useLang } from '../lib/i18n'
 import { asset } from '../lib/url'
-import { HeroPipeline } from './HeroPipeline'
+import { GitHubIcon } from './Icons'
 
-/** Renders a headline line, underlining the emphasis phrase in the signal accent. */
-function HeadlineLine({ text, emphasis }: { text: string; emphasis: string }) {
-  const at = text.indexOf(emphasis)
-  if (at < 0) return <>{text}</>
-  return (
-    <>
-      {text.slice(0, at)}
-      <span className="underline decoration-signal decoration-[0.09em] underline-offset-[0.16em]">
-        {emphasis}
-      </span>
-      {text.slice(at + emphasis.length)}
-    </>
-  )
-}
-
+/** Compact profile intro designed so real projects start above the fold on desktop. */
 export function Hero() {
-  const { lang, t } = useLang()
-  const headline = hero.headline[lang]
+  const { t } = useLang()
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="border-b border-rule">
-      <div className="mx-auto max-w-6xl px-5 pb-14 pt-10 sm:px-8 sm:pb-16 sm:pt-14">
-        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* Narrative */}
-          <div className="lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-signal/40 bg-signal-soft px-2.5 py-1 font-mono text-[11px] font-medium text-signal-text">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
-                {t(hero.eyebrow)}
+    <section id="top" aria-labelledby="hero-title" className="border-b border-slate-100">
+      <div className="mx-auto max-w-5xl px-5 pb-8 pt-9 sm:px-8 sm:pb-9 sm:pt-11">
+        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
+          <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 sm:h-[112px] sm:w-[112px]">
+            <img
+              src={asset(profile.photo)}
+              alt={`${t(profile.name)} — ${profile.role}`}
+              width={708}
+              height={944}
+              className="h-full w-full object-cover object-[50%_18%]"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-[15px] font-bold text-slate-900">
+                {t(profile.name)}
+                <span className="ml-1.5 font-normal text-slate-500">{t(profile.altName)}</span>
               </span>
-              <span className="text-[12.5px] font-medium text-ink-muted">{t(profile.status)}</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 text-[11.5px] font-semibold text-accent-text">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+                {t(profile.badge)}
+              </span>
             </div>
 
             <h1
               id="hero-title"
-              className="mt-6 text-[clamp(2.1rem,4.9vw,3.6rem)] font-bold leading-[1.13] tracking-[-0.032em] text-ink"
+              className="mt-2.5 text-[clamp(1.5rem,3vw,2.1rem)] font-bold leading-[1.25] tracking-[-0.025em] text-slate-900"
             >
-              {headline.lines.map((line, i) => (
-                <span key={i} className="block">
-                  <HeadlineLine text={line} emphasis={headline.emphasis} />
-                </span>
-              ))}
+              {t(hero.headline)}
             </h1>
 
-            <p className="mt-6 max-w-[35rem] text-[16.5px] leading-[1.7] text-ink-muted sm:text-[17.5px]">
-              {t(hero.sub)}
+            <p className="mt-2 max-w-[60ch] text-[14.5px] leading-[1.65] text-slate-600 sm:text-[15px]">
+              {t(hero.intro)}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-2">
               <a
-                href="#work"
-                className="inline-flex items-center gap-2 rounded-[4px] bg-ink px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-signal-text"
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
               >
-                {t(hero.ctaWork)}
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                <GitHubIcon className="h-3.5 w-3.5 text-slate-700" />
+                GitHub
               </a>
               <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-[4px] border border-rule-strong bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink"
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
               >
-                {t(hero.ctaContact)}
+                <Mail className="h-3.5 w-3.5 text-accent-text" />
+                {profile.email}
+              </a>
+              <a
+                href={profile.blog}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
+              >
+                <NotebookPen className="h-3.5 w-3.5 text-accent-text" />
+                {t(hero.blogLabel)}
               </a>
             </div>
           </div>
-
-          {/* Editorial portrait */}
-          <div className="flex justify-start lg:col-span-4 lg:justify-end">
-            <figure className="crop-frame w-full max-w-[272px] border border-rule-strong bg-surface p-2">
-              <div className="aspect-[4/5] w-full overflow-hidden bg-tint">
-                <img
-                  src={asset(profile.photo)}
-                  alt={`${t(profile.name)} — ${profile.role}`}
-                  width={708}
-                  height={944}
-                  className="h-full w-full object-cover object-[50%_18%]"
-                  loading="eager"
-                  decoding="async"
-                />
-              </div>
-              <figcaption className="flex items-baseline justify-between gap-2 px-1 pb-0.5 pt-2.5">
-                <span className="text-[13.5px] font-bold text-ink">
-                  {t(profile.name)}
-                  <span className="ml-2 font-mono text-[10.5px] font-normal text-ink-muted">
-                    {t(profile.altName)}
-                  </span>
-                </span>
-                <span className="font-mono text-[10px] font-medium text-signal-text">FIG. 00</span>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-
-        {/* Interactive Signal Path schematic */}
-        <div className="mt-12">
-          <HeroPipeline />
-        </div>
-
-        {/* Verified proof strip */}
-        <div className="mt-10">
-          <p className="mb-4 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-ink-muted">
-            {t(ui.proofKicker)}
-          </p>
-          <dl className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-            {hero.proof.map((item) => (
-              <div key={item.value} className="flex flex-col border-l-2 border-signal pl-4">
-                <dt className="tnum font-mono text-[1.65rem] font-semibold leading-none tracking-tight text-ink">
-                  {item.value}
-                </dt>
-                <dd className="mt-2 text-[13.5px] leading-[1.5] text-ink">{t(item.label)}</dd>
-                <dd className="mt-1.5 font-mono text-[10.5px] font-medium text-signal-text">{t(item.tag)}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </div>
     </section>

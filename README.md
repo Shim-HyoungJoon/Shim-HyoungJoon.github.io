@@ -1,12 +1,12 @@
 # 심형준 · HyoungJoon Shim — AX Engineer Portfolio
 
-Bilingual (KO / EN) static portfolio built with the **Signal Path** editorial engineering direction.
+Bilingual (KO / EN) static portfolio designed with a **White Minimal · Project-First** showcase layout.
 
 ## Stack
 
 - **Vite + React 19 + TypeScript + Tailwind CSS v4**
 - **Pretendard Variable** (`woff2-dynamic-subset`) + **JetBrains Mono Variable**
-- **Hand-crafted SVGs** for the hero pipeline, per-project flows, CueCraft Studio Web UI blueprint, and Orbit A04 internal architecture
+- **Project-first layout**: compact profile intro followed immediately by 6 visual project cards with category filters (`All`, `AI & Agents`, `Full-stack`) and deep-dive detail drawers
 - **lucide-react** icons
 - Zero client-side router: shareable URL state uses `?lang=ko|en&project=:id` with `pushState` / `popstate`
 

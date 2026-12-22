@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ChevronLeft, ChevronRight, ExternalLink, ShieldCheck, Wrench, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ExternalLink, ShieldCheck, X } from 'lucide-react'
 import { projectById, projectOrder } from '../content/projects'
 import { ui } from '../content/site'
 import type { ProjectId } from '../content/types'
@@ -28,7 +28,6 @@ export function ProjectDrawer({ projectId, onClose, onSelect }: Props) {
   const prevId = idx >= 0 ? projectOrder[(idx - 1 + projectOrder.length) % projectOrder.length] : null
   const nextId = idx >= 0 ? projectOrder[(idx + 1) % projectOrder.length] : null
 
-  // Scroll lock, focus restore, Esc & focus trap keyed only on open/close
   useEffect(() => {
     if (!isOpen) return
     prevFocusRef.current = document.activeElement as HTMLElement | null
@@ -69,7 +68,6 @@ export function ProjectDrawer({ projectId, onClose, onSelect }: Props) {
     }
   }, [isOpen])
 
-  // Reset scroll inside drawer when switching prev/next project
   useEffect(() => {
     panelRef.current?.scrollTo({ top: 0 })
   }, [projectId])
@@ -83,33 +81,30 @@ export function ProjectDrawer({ projectId, onClose, onSelect }: Props) {
       aria-modal="true"
       aria-labelledby="drawer-title"
     >
-      {/* Backdrop */}
       <div
-        className="drawer-backdrop fixed inset-0 bg-ink/45 backdrop-blur-[2px]"
+        className="drawer-backdrop fixed inset-0 bg-slate-900/40 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Panel: full-height sheet on mobile, right-side sheet on desktop */}
       <div
         ref={panelRef}
-        className="drawer-panel relative z-10 flex h-full w-full max-w-3xl flex-col overflow-y-auto border-l border-ink bg-surface shadow-2xl"
+        className="drawer-panel relative z-10 flex h-full w-full max-w-3xl flex-col overflow-y-auto border-l border-slate-200 bg-white shadow-2xl"
       >
-        {/* Sticky drawer top bar */}
-        <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-rule bg-surface/95 px-5 py-3.5 backdrop-blur-sm sm:px-7">
+        {/* Sticky header */}
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-slate-100 bg-white/95 px-5 py-3.5 backdrop-blur-sm sm:px-7">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-flex items-center rounded-[2px] border px-2 py-0.5 font-mono text-[10.5px] font-semibold ${
+              className={`rounded-md px-2.5 py-0.5 text-[11px] font-semibold ${
                 project.team.solo
-                  ? 'border-signal-text bg-signal-text text-paper'
-                  : 'border-ink/25 bg-tint text-ink'
+                  ? 'bg-accent-soft text-accent-text'
+                  : 'bg-slate-100 text-slate-700'
               }`}
             >
               {project.team.solo ? t(ui.solo) : t(ui.team(project.team.size))}
             </span>
             {project.refactorPlanned && (
-              <span className="inline-flex items-center gap-1 rounded-[2px] border border-rule-strong bg-paper px-2 py-0.5 font-mono text-[10.5px] font-medium text-ink-muted">
-                <Wrench className="h-3 w-3" />
+              <span className="rounded-md border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-slate-500">
                 {t(ui.refactor)}
               </span>
             )}
@@ -120,48 +115,48 @@ export function ProjectDrawer({ projectId, onClose, onSelect }: Props) {
             type="button"
             onClick={onClose}
             aria-label={t(ui.close)}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] border border-rule-strong text-ink transition-colors hover:border-ink hover:bg-paper"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Drawer body */}
+        {/* Body */}
         <div className="flex-1 px-5 py-7 sm:px-7 sm:py-8">
-          <header className="border-b border-rule pb-6">
+          <header className="border-b border-slate-100 pb-6">
             <div className="flex items-start gap-3.5">
               {project.icon && project.id === 'cuecraft' && (
                 <img
                   src={asset(project.icon)}
                   alt=""
-                  className="h-12 w-12 shrink-0 rounded-[4px] border border-rule object-cover"
+                  className="h-12 w-12 shrink-0 rounded-xl border border-slate-200 object-cover"
                 />
               )}
-              <div>
+              <div className="min-w-0">
                 <h2
                   id="drawer-title"
-                  className="text-[clamp(1.6rem,3vw,2.15rem)] font-bold leading-[1.2] tracking-[-0.025em] text-ink"
+                  className="text-[clamp(1.5rem,3vw,2rem)] font-bold leading-[1.2] tracking-[-0.025em] text-slate-900"
                 >
                   {t(project.title)}
                 </h2>
-                <p className="mt-2 text-[15.5px] leading-[1.65] text-ink-muted">
+                <p className="mt-2 text-[15px] leading-[1.65] text-slate-600">
                   {t(project.oneLiner)}
                 </p>
               </div>
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <div className="border-l-2 border-signal bg-paper px-3 py-2 text-[13.5px]">
-                <span className="mr-2 font-mono text-[10.5px] font-semibold uppercase tracking-wide text-signal-text">
+              <div className="rounded-lg bg-slate-50 px-3.5 py-2 text-[13.5px]">
+                <span className="mr-2 font-mono text-[11px] font-semibold uppercase tracking-wide text-accent-text">
                   {t(ui.myRole)}
                 </span>
-                <span className="font-semibold text-ink">{t(project.role)}</span>
+                <span className="font-semibold text-slate-900">{t(project.role)}</span>
               </div>
               <a
                 href={project.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[4px] bg-ink px-3.5 py-2 text-xs font-semibold text-paper transition-colors hover:bg-signal-text"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-text"
               >
                 {t(ui.viewRepo)}
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -170,50 +165,47 @@ export function ProjectDrawer({ projectId, onClose, onSelect }: Props) {
           </header>
 
           <div className="mt-7 space-y-8">
-            {/* Problem */}
             <section>
-              <h3 className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-signal-text">
-                01 · {t(ui.sections.problem)}
+              <h3 className="mb-2 text-[12px] font-bold uppercase tracking-[0.06em] text-accent-text">
+                {t(ui.sections.problem)}
               </h3>
-              <p className="text-[15px] leading-[1.75] text-ink">{t(project.problem)}</p>
+              <p className="text-[15px] leading-[1.75] text-slate-700">{t(project.problem)}</p>
             </section>
 
-            {/* What I built */}
             <section>
-              <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-signal-text">
-                02 · {t(ui.sections.built)}
+              <h3 className="mb-3 text-[12px] font-bold uppercase tracking-[0.06em] text-accent-text">
+                {t(ui.sections.built)}
               </h3>
               <ul className="space-y-2.5">
                 {project.built.map((item, i) => (
-                  <li key={i} className="flex gap-3 text-[14.5px] leading-[1.65] text-ink">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
+                  <li key={i} className="flex gap-3 text-[14.5px] leading-[1.65] text-slate-700">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                     <span>{t(item)}</span>
                   </li>
                 ))}
               </ul>
             </section>
 
-            {/* Architecture + MiniPipeline + Optional schematic */}
             <section>
-              <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-signal-text">
-                03 · {t(ui.sections.architecture)}
+              <h3 className="mb-3 text-[12px] font-bold uppercase tracking-[0.06em] text-accent-text">
+                {t(ui.sections.architecture)}
               </h3>
               <MiniPipeline nodes={project.pipeline} />
-              <div className="mt-2 flex flex-wrap items-center gap-3 font-mono text-[10.5px] text-ink-muted">
+              <div className="mt-2 flex flex-wrap items-center gap-3 text-[11.5px] text-slate-500">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-[2px] bg-signal-text" />
+                  <span className="h-2.5 w-2.5 rounded-sm bg-accent-text" />
                   {t(ui.ownedLegend)}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-[2px] border border-rule-strong bg-surface" />
+                  <span className="h-2.5 w-2.5 rounded-sm border border-slate-300 bg-white" />
                   {t(ui.teamLegend)}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rotate-45 border border-ink" />
+                  <span className="h-2 w-2 rotate-45 border border-slate-500" />
                   {t(ui.gateLegend)}
                 </span>
               </div>
-              <p className="mt-4 text-[14.5px] leading-[1.75] text-ink-muted">
+              <p className="mt-4 text-[14.5px] leading-[1.75] text-slate-600">
                 {t(project.architecture)}
               </p>
 
@@ -229,50 +221,48 @@ export function ProjectDrawer({ projectId, onClose, onSelect }: Props) {
               )}
             </section>
 
-            {/* Guardrails */}
             <section>
-              <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-signal-text">
-                04 · {t(ui.sections.guardrails)}
+              <h3 className="mb-3 text-[12px] font-bold uppercase tracking-[0.06em] text-accent-text">
+                {t(ui.sections.guardrails)}
               </h3>
-              <ul className="space-y-2.5">
+              <ul className="space-y-2">
                 {project.guardrails.map((g, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-2.5 border border-rule bg-paper px-3.5 py-2.5 text-[14px] leading-[1.6] text-ink"
+                    className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[14px] leading-[1.6] text-slate-700"
                   >
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-signal-text" />
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />
                     <span>{t(g)}</span>
                   </li>
                 ))}
               </ul>
             </section>
 
-            {/* Results / Metrics */}
             {project.metrics.length > 0 && (
               <section>
-                <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-signal-text">
-                  05 · {t(ui.sections.results)}
+                <h3 className="mb-3 text-[12px] font-bold uppercase tracking-[0.06em] text-accent-text">
+                  {t(ui.sections.results)}
                 </h3>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {project.metrics.map((m, i) => (
-                    <div key={i} className="border border-rule-strong bg-paper p-3.5">
+                    <div key={i} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="tnum font-mono text-xl font-bold text-ink">
+                        <span className="tnum font-mono text-xl font-bold text-slate-900">
                           {m.value}
                         </span>
                         <span
-                          className={`rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                          className={`rounded-md px-2 py-0.5 text-[10.5px] font-semibold ${
                             m.scope === 'personal'
-                              ? 'bg-signal-soft text-signal-text'
-                              : 'bg-tint text-ink-muted'
+                              ? 'bg-accent-soft text-accent-text'
+                              : 'bg-slate-200/70 text-slate-600'
                           }`}
                         >
                           {m.scope === 'personal' ? t(ui.personalResult) : t(ui.teamResult)}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-[13px] font-medium text-ink">{t(m.label)}</p>
+                      <p className="mt-1.5 text-[13px] font-medium text-slate-800">{t(m.label)}</p>
                       {m.note && (
-                        <p className="mt-1 font-mono text-[11px] text-ink-muted">{t(m.note)}</p>
+                        <p className="mt-1 font-mono text-[11px] text-slate-500">{t(m.note)}</p>
                       )}
                     </div>
                   ))}
@@ -280,18 +270,20 @@ export function ProjectDrawer({ projectId, onClose, onSelect }: Props) {
               </section>
             )}
 
-            {/* Staged Visuals */}
             {project.images.length > 0 && (
               <section>
-                <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-signal-text">
-                  {project.metrics.length > 0 ? '06' : '05'} · {t(ui.sections.gallery)}
+                <h3 className="mb-3 text-[12px] font-bold uppercase tracking-[0.06em] text-accent-text">
+                  {t(ui.sections.gallery)}
                 </h3>
                 <div className="space-y-4">
                   {project.images.map((img) => (
-                    <figure key={img.src} className="border border-rule-strong bg-paper p-2.5">
+                    <figure
+                      key={img.src}
+                      className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-2.5"
+                    >
                       <div
-                        className={`overflow-hidden bg-surface ${
-                          img.tall ? 'max-h-[440px] overflow-y-auto border border-rule' : ''
+                        className={`overflow-hidden rounded-lg bg-white ${
+                          img.tall ? 'max-h-[440px] overflow-y-auto border border-slate-200' : ''
                         }`}
                       >
                         <img
@@ -308,7 +300,7 @@ export function ProjectDrawer({ projectId, onClose, onSelect }: Props) {
                           }`}
                         />
                       </div>
-                      <figcaption className="mt-2 px-1 text-[12.5px] leading-[1.55] text-ink-muted">
+                      <figcaption className="mt-2 px-1 text-[12.5px] leading-[1.55] text-slate-500">
                         {t(img.caption)}
                       </figcaption>
                     </figure>
@@ -317,16 +309,15 @@ export function ProjectDrawer({ projectId, onClose, onSelect }: Props) {
               </section>
             )}
 
-            {/* Stack */}
             <section>
-              <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-signal-text">
+              <h3 className="mb-3 text-[12px] font-bold uppercase tracking-[0.06em] text-accent-text">
                 {t(ui.sections.stack)}
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-[2px] border border-rule-strong bg-paper px-2.5 py-1 font-mono text-[11.5px] text-ink"
+                    className="rounded-md bg-slate-100 px-2.5 py-1 text-[12px] font-medium text-slate-700"
                   >
                     {tech}
                   </span>
@@ -337,24 +328,24 @@ export function ProjectDrawer({ projectId, onClose, onSelect }: Props) {
         </div>
 
         {/* Prev / Next footer */}
-        <div className="sticky bottom-0 flex items-center justify-between gap-2 border-t border-rule bg-surface/95 px-5 py-3 backdrop-blur-sm sm:px-7">
+        <div className="sticky bottom-0 flex items-center justify-between gap-2 border-t border-slate-100 bg-white/95 px-5 py-3 backdrop-blur-sm sm:px-7">
           {prevId && (
             <button
               type="button"
               onClick={() => onSelect(prevId)}
-              className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-ink transition-colors hover:text-signal-text"
+              className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-slate-600 transition-colors hover:text-accent-text"
             >
               <ChevronLeft className="h-4 w-4" />
-              <span>{t(ui.prev)}</span>
+              {t(ui.prev)}
             </button>
           )}
           {nextId && (
             <button
               type="button"
               onClick={() => onSelect(nextId)}
-              className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-ink transition-colors hover:text-signal-text"
+              className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-slate-600 transition-colors hover:text-accent-text"
             >
-              <span>{t(ui.next)}</span>
+              {t(ui.next)}
               <ChevronRight className="h-4 w-4" />
             </button>
           )}

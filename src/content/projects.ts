@@ -3,18 +3,25 @@ import type { Project, ProjectId } from './types'
 const gh = (path: string) => `https://github.com/${path}`
 
 export const projects: Project[] = [
-  // ───────────────────────────────── Flagship ─────────────────────────────────
+  // ─────────────────────────────── AI & Agents ────────────────────────────────
   {
     id: 'cuecraft',
-    tier: 'flagship',
+    category: 'ai',
     repo: gh('Shim-HyoungJoon/CueCraft_Studio'),
     title: { ko: 'CueCraft Studio', en: 'CueCraft Studio' },
     oneLiner: {
-      ko: '한국어로 원하는 소리를 설명하면, 상업적으로 안전한 게임 사운드를 만들어 QA를 거쳐 Unity까지 바로 내보내는 AI 사운드 워크플로.',
-      en: 'Describe a game sound in Korean and get commercially safe, QA-checked audio exported straight into Unity.',
+      ko: '한국어로 설명하면 상업적으로 안전한 게임 사운드를 생성·QA해 Unity로 바로 내보내는 AI 오디오 스튜디오.',
+      en: 'Describe a game sound in Korean to generate, QA-check and export commercially safe audio straight into Unity.',
+    },
+    cardHighlight: {
+      ko: '개인 100% · MCP 도구 21개 · Modal CPU/L4 GPU',
+      en: '100% solo · 21 MCP tools · Modal CPU/L4 GPU',
     },
     team: { solo: true },
-    role: { ko: '기획 · 설계 · 구현 · 인프라 전부 (개인 프로젝트)', en: 'Everything — design, build and infrastructure (solo project)' },
+    role: {
+      ko: '기획 · 설계 · 구현 · 인프라 전부 (개인 프로젝트)',
+      en: 'Everything — design, build and infrastructure (solo project)',
+    },
     stack: ['Python', 'FastAPI', 'MCP', 'Modal', 'PyTorch', 'Stable Audio Open', 'ACE-Step 1.5', 'CLAP', 'Web Audio API', 'SQLite'],
     pipeline: [
       { id: 'prompt', label: { ko: '한국어 프롬프트', en: 'KO prompt' }, owned: true },
@@ -26,17 +33,17 @@ export const projects: Project[] = [
       { id: 'unity', label: { ko: 'Unity 내보내기', en: 'Unity export' }, owned: true },
     ],
     problem: {
-      ko: '게임 사운드에 생성형 AI를 쓰면 같은 벽에 계속 부딪힙니다. 저작권 리스크, 한국어 아이디어를 영어 프롬프트로 옮기는 번거로움, 마음에 안 들면 처음부터 다시 만드는 비효율, 들쭉날쭉한 음량, 그리고 Unity .meta GUID가 깨지는 문제까지.',
-      en: 'Generative AI for game audio keeps hitting the same walls: copyright risk, the friction of turning Korean ideas into English prompts, destructive regenerate-from-scratch loops, inconsistent loudness, and broken Unity .meta GUIDs.',
+      ko: '게임 사운드에 생성형 AI를 쓰면 저작권 리스크, 한국어→영어 프롬프트 마찰, 비파괴 편집 부재, 들쭉날쭉한 음량, Unity .meta GUID 손상 문제가 반복됩니다.',
+      en: 'Generative AI for game audio repeatedly runs into copyright risk, KO→EN prompt friction, destructive regenerate loops, inconsistent loudness and broken Unity .meta GUIDs.',
     },
     built: [
       {
         ko: '상업적으로 안전한 2-모델 구성과 자동 라우팅 — 효과음·앰비언스는 Stable Audio Open Small, BGM·루프는 ACE-Step 1.5(MIT)',
-        en: 'A commercially safe two-model stack with automatic routing: Stable Audio Open Small for SFX and ambience, ACE-Step 1.5 (MIT) for BGM and loops',
+        en: 'Commercially safe two-model stack with automatic routing: Stable Audio Open Small for SFX/ambience, ACE-Step 1.5 (MIT) for BGM/loops',
       },
       {
         ko: '3단계 KO→EN 프롬프트 번역 폴백: Gemini → Ollama → 오프라인 사운드 사전',
-        en: 'A 3-tier KO→EN prompt translation fallback: Gemini → Ollama → offline sound dictionary',
+        en: '3-tier KO→EN prompt translation fallback: Gemini → Ollama → offline sound dictionary',
       },
       {
         ko: '하나의 코어 서비스 위에 세 가지 인터페이스 — Web Studio, CLI, 21개 도구 MCP 서버',
@@ -44,7 +51,7 @@ export const projects: Project[] = [
       },
       {
         ko: '비파괴 버전 트리와 실시간 Web Audio 파형 · 3밴드 EQ · 필터 — 오프라인 Python DSP와 같은 결과',
-        en: 'A non-destructive version tree with real-time Web Audio waveform, 3-band EQ and filters that match the offline Python DSP',
+        en: 'Non-destructive version tree with real-time Web Audio waveform, 3-band EQ and filters matching the offline Python DSP',
       },
       {
         ko: '자동 DSP QA: Peak, True Peak, LUFS, 클리핑, 루프 이음새 불연속, 6밴드 스펙트럼 밸런스',
@@ -52,12 +59,12 @@ export const projects: Project[] = [
       },
       {
         ko: 'Unity 프로젝트를 스캔해 ‘Audio Bible’을 추론하고, .meta를 보존하는 원자적 내보내기와 저작권 출처 리포트 생성',
-        en: 'A Unity project scanner that infers an “Audio Bible”, plus atomic, .meta-preserving export with copyright provenance reports',
+        en: 'Unity project scanner inferring an “Audio Bible”, plus atomic .meta-preserving export with copyright provenance reports',
       },
     ],
     architecture: {
-      ko: 'Modal 위 2-티어 서버리스 구조입니다. 가벼운 CPU 웹 티어가 Studio UI를 맡고, NVIDIA L4 GPU는 오디오 생성과 CLAP 임베딩이 필요할 때만 깨어납니다. Web Studio · CLI · MCP 서버가 모두 같은 코어 서비스를 호출하므로, 사람이 쓰든 에이전트가 쓰든 동작이 같습니다.',
-      en: 'A 2-tier serverless setup on Modal: a lightweight CPU web tier serves the Studio UI, and an NVIDIA L4 GPU wakes only for audio generation and CLAP embeddings. Web Studio, CLI and the MCP server all call the same core service, so it behaves the same whether a person or an agent is driving.',
+      ko: 'Modal 위 2-티어 서버리스 구조입니다. 가벼운 CPU 웹 티어가 Studio UI를 맡고, NVIDIA L4 GPU는 오디오 생성과 CLAP 임베딩이 필요할 때만 깨어납니다. Web Studio · CLI · MCP 서버가 모두 같은 코어 서비스를 호출하므로 사람이 쓰든 에이전트가 쓰든 동작이 같습니다.',
+      en: 'A 2-tier serverless setup on Modal: a lightweight CPU web tier serves the Studio UI, and an NVIDIA L4 GPU wakes only for audio generation and CLAP embeddings. Web Studio, CLI and the MCP server all share one core service.',
     },
     guardrails: [
       {
@@ -86,21 +93,24 @@ export const projects: Project[] = [
     images: [],
     schematic: 'cuecraft-ui',
     icon: 'images/cuecraft-icon.webp',
-    principles: ['guardrails', 'cost', 'human', 'agent'],
   },
   {
     id: 'orbit',
-    tier: 'flagship',
+    category: 'ai',
     repo: gh('Songjeongkeun/project-workflow-agent'),
     title: { ko: 'Orbit', en: 'Orbit' },
     oneLiner: {
-      ko: '기획부터 배포까지 6개 AI 에이전트가 이어 받고, 단계마다 사람이 승인하는 소프트웨어 프로젝트 진행 지원 시스템.',
-      en: 'AI agents that carry a software project from planning to release, with a human approval gate between stages.',
+      ko: '기획부터 배포까지 6개 AI 에이전트가 이어 받고, 단계마다 사람이 승인하는 소프트웨어 개발 자동화 시스템.',
+      en: 'Six AI agents carrying a software project from plan to release, with human approval gates in between.',
+    },
+    cardHighlight: {
+      ko: 'A04 테스트 에이전트 전체 · 브리프 문서 생성',
+      en: 'Full A04 Test Agent pipeline · brief doc generation',
     },
     team: { solo: false, size: 5 },
     role: {
       ko: 'A04 테스트 에이전트 전체 파이프라인 + 기획 브리프 문서 생성(JSON → Word/PDF)',
-      en: 'The full A04 Test Agent pipeline + brief document generation (JSON → Word/PDF)',
+      en: 'Full A04 Test Agent pipeline + brief document generation (JSON → Word/PDF)',
     },
     stack: ['Python', 'LangGraph', 'FastAPI', 'MCP', 'LangChain', 'Claude · GPT · Gemini', 'Docker', 'pytest', 'Playwright', 'React'],
     pipeline: [
@@ -117,7 +127,7 @@ export const projects: Project[] = [
     ],
     problem: {
       ko: '소프트웨어 프로젝트는 기획 · 디자인 · 코드 · 테스트 · QA · 배포를 사람이 손으로 이어 붙여야 하고, 반대로 AI에 통째로 맡기면 통제가 어려워집니다.',
-      en: 'Software projects rely on people to hand work across planning, design, code, testing, QA and release — and handing the whole thing to AI makes it hard to stay in control.',
+      en: 'Software projects rely on manual handoffs across planning, design, code, testing, QA and release — yet handing everything to AI makes control hard.',
     },
     built: [
       {
@@ -164,24 +174,25 @@ export const projects: Project[] = [
       },
     ],
     metrics: [
+      { value: 'A04', label: { ko: '테스트 에이전트 전체 담당', en: 'test agent, end to end' }, scope: 'personal' },
       { value: '6 + 4', label: { ko: '에이전트 + 승인 게이트', en: 'agents + approval gates' }, scope: 'team' },
       { value: '45', label: { ko: 'FastAPI 엔드포인트', en: 'FastAPI endpoints' }, scope: 'team' },
-      { value: 'A04', label: { ko: '테스트 에이전트 전체 담당', en: 'test agent, end to end' }, scope: 'personal' },
     ],
     images: [],
     schematic: 'orbit-a04',
-    principles: ['guardrails', 'human', 'agent'],
   },
-
-  // ──────────────────────────────── Applied AI ────────────────────────────────
   {
     id: 'malware',
-    tier: 'applied',
+    category: 'ai',
     repo: gh('Songjeongkeun/midterm-project'),
     title: { ko: '너의 악성코드가 보여', en: 'I Can See Your Malware' },
     oneLiner: {
-      ko: '파일을 실행하지 않고 Windows PE를 분석하는, ML → DL → LLM 단계형 악성코드 판별 서비스.',
-      en: 'Static Windows PE malware triage through a staged ML → DL → LLM cascade — no execution required.',
+      ko: '파일을 실행하지 않고 Windows PE를 정적 분석하는 ML → DL → LLM 단계형 악성코드 판별 서비스.',
+      en: 'Static Windows PE malware triage via a staged ML → DL → LLM cascade — no execution required.',
+    },
+    cardHighlight: {
+      ko: 'Stage 1 XGBoost · Recall 99.84% (n=25,884)',
+      en: 'Stage-1 XGBoost · Recall 99.84% (n=25,884)',
     },
     team: { solo: false, size: 5 },
     role: {
@@ -203,7 +214,7 @@ export const projects: Project[] = [
     built: [
       {
         ko: 'PE 정적 특성 341개 기반 XGBoost 1차 분류기 — 정상 파일을 먼저 걸러 무거운 딥러닝 단계 호출을 줄임',
-        en: 'A Stage-1 XGBoost classifier on 341 static PE features that screens out benign files before the heavy DL stage',
+        en: 'Stage-1 XGBoost classifier on 341 static PE features screening out benign files before the heavy DL stage',
       },
       {
         ko: 'PEMML + BODMAS 258,841건 데이터셋 구성 · 분할 (train 207,073 / val 25,884 / test 25,884)',
@@ -211,16 +222,13 @@ export const projects: Project[] = [
       },
       {
         ko: 'PEMML 단독 번들 vs 통합 번들 비교 평가, 자체 포함형 추론 번들과 Stage 2 라우팅 계약 정의',
-        en: 'Compared PEMML-only vs combined bundles; shipped a self-contained inference bundle and the Stage-2 routing contract',
+        en: 'Compared PEMML-only vs combined bundles; shipped a self-contained inference bundle and Stage-2 routing contract',
       },
-      {
-        ko: 'Stage 1 단위 테스트 33개',
-        en: '33 unit tests for Stage 1',
-      },
+      { ko: 'Stage 1 단위 테스트 33개', en: '33 unit tests for Stage 1' },
     ],
     architecture: {
       ko: '팀 시스템: PE 헤더(MZ, PE 오프셋, PE\\0\\0, COFF)를 검증한 뒤 XGBoost가 정상 확률이 낮은 파일만 MalConv2(17개 악성 계열)로 넘깁니다. 판정 충돌 · 분류 불확실 상태를 숨기지 않고 표시하며, 단일 · 폴더 일괄 업로드의 진행 상황은 SSE로 실시간 전송됩니다.',
-      en: 'Team system: after validating the PE header (MZ, PE offset, PE\\0\\0, COFF), XGBoost forwards only suspicious files to MalConv2 (17 malware families). Conflicting or uncertain verdicts are surfaced explicitly, and single-file or folder batch progress streams live over SSE.',
+      en: 'Team system: after validating the PE header (MZ, PE offset, PE\\0\\0, COFF), XGBoost forwards only suspicious files to MalConv2 (17 malware families). Conflicting or uncertain verdicts are surfaced explicitly, and batch progress streams live over SSE.',
     },
     guardrails: [
       {
@@ -283,16 +291,19 @@ export const projects: Project[] = [
         fit: 'contain',
       },
     ],
-    principles: ['cost', 'guardrails'],
   },
   {
     id: 'pingu-ball',
-    tier: 'applied',
+    category: 'ai',
     repo: gh('Songjeongkeun/Pygame-Pingu-Ball-'),
     title: { ko: 'Pingu Ball', en: 'Pingu Ball' },
     oneLiner: {
-      ko: '물리 엔진을 렌더링과 분리해, 게임 자체가 그대로 강화학습 환경이 되는 2D 바운스 플랫포머.',
-      en: 'A 2D bounce platformer with physics decoupled from rendering, so the game doubles as a reinforcement-learning environment.',
+      ko: '물리 엔진을 렌더링과 분리해 게임 자체가 그대로 강화학습 환경이 되는 2D 바운스 플랫포머.',
+      en: 'A 2D bounce platformer with physics decoupled from rendering so it doubles as an RL testbed.',
+    },
+    cardHighlight: {
+      ko: '에셋 · 특수 블록 + PPO 강화학습 실험',
+      en: 'Assets & special blocks + PPO RL experiments',
     },
     team: { solo: false, size: 4 },
     role: {
@@ -309,16 +320,16 @@ export const projects: Project[] = [
     ],
     problem: {
       ko: '게임과 학습 환경을 따로 만들면 두 번 개발해야 하고, 보상 설계가 어긋나면 에이전트는 의도와 다른 ‘지름길’을 배웁니다.',
-      en: 'Building a game and a training environment separately doubles the work, and a misaligned reward teaches the agent unintended shortcuts.',
+      en: 'Building a game and training environment separately doubles the work, and misaligned rewards teach unintended shortcuts.',
     },
     built: [
       {
         ko: '게임 에셋(Assets V2)과 특수 블록 메커니즘 구현 — 10개 튜토리얼 + 12개 캠페인 스테이지, 120Hz 연속 충돌 위에서 동작',
-        en: 'Game assets (Assets V2) and special-block mechanics, running on 10 tutorial + 12 campaign stages with 120 Hz continuous collision',
+        en: 'Game assets (Assets V2) and special-block mechanics across 10 tutorial + 12 campaign stages with 120 Hz continuous collision',
       },
       {
         ko: 'Gymnasium · Stable-Baselines3 기반 PPO 강화학습 실험과 A2C 베이스라인 비교',
-        en: 'PPO reinforcement-learning experiments with Gymnasium and Stable-Baselines3, compared against an A2C baseline',
+        en: 'PPO reinforcement-learning experiments with Gymnasium and Stable-Baselines3 vs an A2C baseline',
       },
       {
         ko: 'Environment.reset() / step()과 JSON 직렬화 상태로 헤드리스 학습 · 평가 (팀 설계)',
@@ -331,7 +342,7 @@ export const projects: Project[] = [
     ],
     architecture: {
       ko: '게임 로직을 렌더링과 분리해 같은 코드를 사람이 플레이하는 게임과 헤드리스 학습 환경 양쪽에서 씁니다. PPO 모듈은 416차원 local-geometry-v2 관측을 쓰고, 오프라인 리플레이 HTML 리포트와 .pt 가중치를 내보냅니다.',
-      en: 'Game logic is decoupled from rendering, so the same code runs both the playable game and the headless training environment. The PPO module uses a 416-dim local-geometry-v2 observation and exports offline replay HTML reports and .pt weights.',
+      en: 'Game logic is decoupled from rendering so the same code runs both the playable game and the headless training environment. The PPO module uses a 416-dim local-geometry-v2 observation and exports offline replay HTML reports and .pt weights.',
     },
     guardrails: [
       {
@@ -379,25 +390,25 @@ export const projects: Project[] = [
       {
         src: 'images/pingu-title.webp',
         alt: { ko: 'Pingu Ball 타이틀 화면', en: 'Pingu Ball title screen' },
-        caption: {
-          ko: '게임 타이틀 화면(핑구볼).',
-          en: 'Game title screen (Pingu Ball).',
-        },
+        caption: { ko: '게임 타이틀 화면(핑구볼).', en: 'Game title screen (Pingu Ball).' },
         fit: 'cover',
       },
     ],
-    principles: ['human'],
   },
 
-  // ─────────────────────────── Full-stack foundations ──────────────────────────
+  // ──────────────────────────────── Full-stack ────────────────────────────────
   {
     id: 'potato-land',
-    tier: 'foundation',
+    category: 'fullstack',
     repo: gh('hurwan0629/potato-land'),
     title: { ko: '감자나라', en: 'Potato Land' },
     oneLiner: {
-      ko: '고정가 중고거래와 실시간 경매, 1:1 채팅과 실시간 알림을 하나로 묶은 중고거래 플랫폼.',
-      en: 'A secondhand marketplace combining fixed-price sales, live auctions, 1:1 chat and real-time notifications.',
+      ko: '고정가 중고거래와 실시간 경매, 1:1 채팅, 실시간 알림을 하나로 묶은 중고거래 플랫폼.',
+      en: 'A secondhand marketplace combining fixed-price sales, live auctions, 1:1 chat and notifications.',
+    },
+    cardHighlight: {
+      ko: '피그마 UI · 탐색/중고거래',
+      en: 'Figma UI · browse/search & secondhand trading',
     },
     team: { solo: false, size: 6 },
     role: { ko: 'Figma UI 디자인 + 탐색 · 중고거래 기능', en: 'Figma UI design + browse/search & secondhand trading features' },
@@ -414,28 +425,16 @@ export const projects: Project[] = [
       en: 'When trading, auctions, chat, notifications and payments live in separate silos, the user journey breaks and real-time state is hard to keep consistent.',
     },
     built: [
-      {
-        ko: '서비스 전체 화면의 Figma UI 디자인',
-        en: 'Figma UI design for the service',
-      },
-      {
-        ko: '상품 탐색 · 중고거래 기능 구현',
-        en: 'Product browsing/search and secondhand trading features',
-      },
+      { ko: '서비스 전체 화면의 Figma UI 디자인', en: 'Figma UI design for the service' },
+      { ko: '상품 탐색 · 중고거래 기능 구현', en: 'Product browsing/search and secondhand trading features' },
     ],
     architecture: {
       ko: '팀 시스템: React SPA와 Express 5 API, PostgreSQL(PLpgSQL 마이그레이션) + Redis 상태, Socket.IO 실시간 이벤트, JWT Access/Refresh(HttpOnly 쿠키), Docker Compose(dev / test / deploy)와 Node 내장 테스트 러너로 구성했습니다.',
       en: 'Team system: a React SPA on an Express 5 API, PostgreSQL (PLpgSQL migrations) plus Redis state, Socket.IO real-time events, JWT access/refresh tokens in HttpOnly cookies, Docker Compose (dev / test / deploy) and the Node built-in test runner.',
     },
     guardrails: [
-      {
-        ko: 'API 명세와 ERD를 먼저 문서로 합의한 뒤 구현',
-        en: 'API specs and the ERD were agreed in documents before implementation',
-      },
-      {
-        ko: 'HttpOnly 쿠키 기반 토큰 갱신 (팀 시스템)',
-        en: 'HttpOnly-cookie token refresh (team system)',
-      },
+      { ko: 'API 명세와 ERD를 먼저 문서로 합의한 뒤 구현', en: 'API specs and the ERD were agreed in documents before implementation' },
+      { ko: 'HttpOnly 쿠키 기반 토큰 갱신 (팀 시스템)', en: 'HttpOnly-cookie token refresh (team system)' },
     ],
     metrics: [],
     images: [
@@ -460,16 +459,19 @@ export const projects: Project[] = [
       },
     ],
     refactorPlanned: true,
-    principles: [],
   },
   {
     id: 'outstagram',
-    tier: 'foundation',
+    category: 'fullstack',
     repo: gh('hurwan0629/Outstagram'),
     title: { ko: 'Outstagram', en: 'Outstagram' },
     oneLiner: {
       ko: '인증, 이미지 게시글 CRUD, 댓글 · 북마크, 프로필 관리를 갖춘 이미지 소셜 게시판.',
       en: 'An image-based social board with auth, post CRUD, comments, bookmarks and profile management.',
+    },
+    cardHighlight: {
+      ko: 'UI 디자인 · MyPage 풀스택',
+      en: 'UI design · MyPage server & client',
     },
     team: { solo: false, size: 6 },
     role: { ko: 'UI 디자인 + 마이페이지 서버 · 클라이언트 구현', en: 'UI design + MyPage server and client' },
@@ -484,7 +486,7 @@ export const projects: Project[] = [
     ],
     problem: {
       ko: '이미지 기반 커뮤니티의 기본기 — 인증, 업로드, 게시글 · 댓글 · 북마크 — 를 깔끔한 계층 구조로 직접 만들어 보는 프로젝트입니다.',
-      en: 'A project to build the fundamentals of an image community — auth, uploads, posts, comments and bookmarks — on a clean layered architecture.',
+      en: 'Building the fundamentals of an image community — auth, uploads, posts, comments and bookmarks — on a clean layered architecture.',
     },
     built: [
       { ko: '서비스 UI 디자인', en: 'UI design for the service' },
@@ -500,7 +502,6 @@ export const projects: Project[] = [
     metrics: [],
     images: [],
     refactorPlanned: true,
-    principles: [],
   },
 ]
 

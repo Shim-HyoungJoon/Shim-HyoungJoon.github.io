@@ -1,113 +1,119 @@
-import { ArrowUpRight } from 'lucide-react'
-import { about, principles, ui } from '../content/site'
+import { about } from '../content/site'
+import { skillGroups, stackSection } from '../content/capabilities'
 import { projectById } from '../content/projects'
 import type { ProjectId } from '../content/types'
 import { useLang } from '../lib/i18n'
-import { SectionHeading } from './SectionHeading'
 
-type Props = { onOpenProject: (id: ProjectId) => void }
+type Props = {
+  onOpenProject: (id: ProjectId) => void
+  onJumpToKdt: (moduleNumber: number) => void
+}
 
-export function AboutApproach({ onOpenProject }: Props) {
+/** Compact 2-column About + Education/KDT timeline + Tech Stack block. */
+export function AboutSection({ onOpenProject, onJumpToKdt }: Props) {
   const { t } = useLang()
 
   return (
-    <section id="approach" className="border-b border-rule">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <SectionHeading
-          index="01"
-          kicker={t(about.kicker)}
-          title={t(about.title)}
-        />
-
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Bio */}
-          <div className="space-y-4 text-[15.5px] leading-[1.8] text-ink-muted lg:col-span-7">
-            {about.bio.map((p, i) => (
-              <p key={i}>{t(p)}</p>
-            ))}
-          </div>
-
-          {/* Education & Training spec sheet */}
+    <section id="about" className="border-b border-slate-100 bg-slate-50/70">
+      <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-14">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Bio + Education & KDT timeline */}
           <div className="lg:col-span-5">
-            <div className="crop-frame border border-rule-strong bg-surface p-5 sm:p-6">
-              <p className="mb-4 border-b border-rule pb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-muted">
-                SPEC · PROFILE
-              </p>
-              <dl className="divide-y divide-rule">
-                {about.facts.map((fact, i) => (
-                  <div key={i} className="py-3.5 first:pt-0 last:pb-0">
-                    <dt className="font-mono text-[11px] font-medium text-signal-text">
-                      {t(fact.label)}
-                    </dt>
-                    <dd className="mt-1 text-[14.5px] font-semibold leading-[1.45] text-ink">
-                      {t(fact.value)}
-                    </dd>
-                    {fact.detail && (
-                      <dd className="mt-1 text-[13px] leading-[1.5] text-ink-muted">
-                        {t(fact.detail)}
-                      </dd>
-                    )}
-                  </div>
+            <h2 className="text-[1.35rem] font-bold tracking-tight text-slate-900">
+              {t(about.title)}
+            </h2>
+
+            <div className="mt-4 space-y-3 text-[14.5px] leading-[1.75] text-slate-600">
+              {about.bio.map((p, i) => (
+                <p key={i}>{t(p)}</p>
+              ))}
+            </div>
+
+            <div className="mt-7">
+              <h3 className="mb-3 text-[12px] font-bold uppercase tracking-[0.06em] text-slate-500">
+                {t(about.timelineTitle)}
+              </h3>
+              <ol className="relative space-y-4 border-l border-slate-200 pl-4">
+                {about.timeline.map((item, i) => (
+                  <li key={i} className="relative">
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white ${
+                        item.current ? 'bg-accent' : 'bg-slate-300'
+                      }`}
+                    />
+                    <p className="font-mono text-[11px] font-medium text-accent-text">
+                      {t(item.period)}
+                    </p>
+                    <p className="mt-0.5 text-[14px] font-bold text-slate-900">
+                      {t(item.title)}
+                    </p>
+                    <p className="mt-0.5 text-[13px] leading-[1.5] text-slate-600">
+                      {t(item.desc)}
+                    </p>
+                  </li>
                 ))}
-              </dl>
+              </ol>
             </div>
           </div>
-        </div>
 
-        {/* 4 AX Principles */}
-        <div className="mt-14 border-t border-rule pt-10">
-          <div className="mb-6 flex items-baseline justify-between gap-4">
-            <h3 className="text-lg font-bold tracking-tight text-ink">
-              {t(about.principlesTitle)}
-            </h3>
-            <span className="font-mono text-[11px] text-ink-muted">P1 – P4</span>
-          </div>
+          {/* Right: Scannable 4-group Tech Stack */}
+          <div className="lg:col-span-7">
+            <h2 className="text-[1.35rem] font-bold tracking-tight text-slate-900">
+              {t(about.stackTitle)}
+            </h2>
+            <p className="mt-1 text-[13.5px] text-slate-500">
+              {t(stackSection.intro)}
+            </p>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {principles.map((p) => (
-              <article
-                key={p.id}
-                className="flex flex-col justify-between border border-rule-strong bg-surface p-5"
-              >
-                <div>
-                  <div className="flex items-center gap-2.5">
-                    <span className="inline-flex h-6 items-center rounded-[2px] bg-ink px-2 font-mono text-[11px] font-semibold text-paper">
-                      {p.index}
-                    </span>
-                    <h4 className="text-[16.5px] font-bold tracking-tight text-ink">
-                      {t(p.title)}
-                    </h4>
-                  </div>
-                  <p className="mt-3 text-[14.5px] leading-[1.65] text-ink-muted">
-                    {t(p.body)}
-                  </p>
-                </div>
-
-                <div className="mt-5 border-t border-rule pt-3.5">
-                  <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-muted">
-                    {t(ui.evidence)}
-                  </p>
-                  <ul className="space-y-2">
-                    {p.evidence.map((ev, i) => {
-                      const proj = projectById(ev.project)
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {skillGroups.map((group) => (
+                <div
+                  key={group.id}
+                  className="rounded-2xl border border-slate-200 bg-white p-4"
+                >
+                  <h3 className="mb-3 text-[13px] font-bold text-slate-900">
+                    {t(group.title)}
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.skills.map((skill) => {
+                      const first = skill.evidence[0]
+                      const onClick = () => {
+                        if ('project' in first) onOpenProject(first.project)
+                        else onJumpToKdt(first.kdt)
+                      }
+                      const label =
+                        'project' in first
+                          ? t(projectById(first.project)?.title ?? { ko: first.project, en: first.project })
+                          : `KDT ${String(first.kdt).padStart(2, '0')}`
                       return (
-                        <li key={i} className="text-[13px] leading-[1.5]">
-                          <button
-                            type="button"
-                            onClick={() => onOpenProject(ev.project)}
-                            className="group inline-flex cursor-pointer items-center gap-1 font-mono text-[11.5px] font-semibold text-signal-text underline decoration-signal/40 underline-offset-2 transition-colors hover:decoration-signal-text"
-                          >
-                            {proj ? t(proj.title) : ev.project}
-                            <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                          </button>
-                          <span className="ml-2 text-ink-muted">{t(ev.text)}</span>
-                        </li>
+                        <button
+                          key={skill.name}
+                          type="button"
+                          onClick={onClick}
+                          title={
+                            skill.viaTeam
+                              ? `${label} (${t(stackSection.viaTeam)})`
+                              : label
+                          }
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[12px] font-medium text-slate-700 transition-colors hover:border-blue-300 hover:bg-accent-soft hover:text-accent-text"
+                        >
+                          <span>{skill.name}</span>
+                          {skill.viaTeam && (
+                            <span className="font-mono text-[10px] text-slate-500">
+                              *
+                            </span>
+                          )}
+                        </button>
                       )
                     })}
-                  </ul>
+                  </div>
                 </div>
-              </article>
-            ))}
+              ))}
+            </div>
+            <p className="mt-2.5 text-[11.5px] text-slate-500">
+              * {t(stackSection.viaTeam)}
+            </p>
           </div>
         </div>
       </div>

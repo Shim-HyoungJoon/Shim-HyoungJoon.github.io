@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Check, Copy, ExternalLink, Mail, NotebookPen } from 'lucide-react'
-import { GitHubIcon } from './Icons'
 import { contact, profile } from '../content/site'
 import { useLang } from '../lib/i18n'
+import { GitHubIcon } from './Icons'
 
 export function ContactSection() {
   const { t } = useLang()
@@ -14,47 +14,41 @@ export function ContactSection() {
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1800)
     } catch {
-      /* fallback silently */
+      /* ignore */
     }
   }
 
   return (
-    <section id="contact" className="bg-surface">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <div className="crop-frame border border-rule-strong bg-paper p-6 sm:p-10">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p className="flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal-text">
-                <span className="text-ink">§05</span>
-                <span aria-hidden="true" className="h-px w-6 bg-rule-strong" />
-                <span>{t(contact.kicker)}</span>
-              </p>
-              <h2 className="mt-2.5 text-[clamp(1.7rem,3vw,2.35rem)] font-bold leading-[1.2] tracking-[-0.025em] text-ink">
+    <section id="contact" className="bg-white">
+      <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+            <div className="max-w-md">
+              <h2 className="text-[1.35rem] font-bold tracking-tight text-slate-900">
                 {t(contact.title)}
               </h2>
-              <p className="mt-3 max-w-[52ch] text-[15.5px] leading-[1.7] text-ink-muted">
+              <p className="mt-1.5 text-[14.5px] leading-[1.65] text-slate-600">
                 {t(contact.body)}
               </p>
             </div>
 
-            <div className="space-y-2.5 lg:col-span-5">
-              {/* Email row */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border border-rule-strong bg-surface px-4 py-3">
+            <div className="flex flex-col gap-2 sm:min-w-[320px]">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex min-w-0 items-center gap-2.5 text-sm font-semibold text-ink transition-colors hover:text-signal-text"
+                  className="inline-flex min-w-0 items-center gap-2 text-[13.5px] font-semibold text-slate-900 transition-colors hover:text-accent-text"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-signal-text" />
-                  <span className="truncate font-mono text-[13px]">{profile.email}</span>
+                  <Mail className="h-4 w-4 shrink-0 text-accent-text" />
+                  <span className="truncate font-mono text-[12.5px]">{profile.email}</span>
                 </a>
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-[3px] border border-rule bg-paper px-2.5 py-1 font-mono text-[10.5px] font-medium text-ink-muted transition-colors hover:border-ink hover:text-ink"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition-colors hover:bg-slate-200"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3 w-3 text-signal-text" />
+                      <Check className="h-3 w-3 text-accent-text" />
                       {t(contact.copied)}
                     </>
                   ) : (
@@ -66,45 +60,39 @@ export function ContactSection() {
                 </button>
               </div>
 
-              {/* GitHub */}
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between border border-rule-strong bg-surface px-4 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink"
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <GitHubIcon className="h-4 w-4 text-signal-text" />
-                  <span>GitHub</span>
-                  <span className="font-mono text-[12px] font-normal text-ink-muted">
-                    /Shim-HyoungJoon
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] font-semibold text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <GitHubIcon className="h-4 w-4 text-slate-700" />
+                    GitHub
                   </span>
-                </span>
-                <ExternalLink className="h-3.5 w-3.5 text-ink-muted" />
-              </a>
+                  <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                </a>
 
-              {/* Blog */}
-              <a
-                href={profile.blog}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between border border-rule-strong bg-surface px-4 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink"
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <NotebookPen className="h-4 w-4 text-signal-text" />
-                  <span>{t(contact.blogLabel)}</span>
-                  <span className="font-mono text-[12px] font-normal text-ink-muted">
-                    tistory
+                <a
+                  href={profile.blog}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] font-semibold text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <NotebookPen className="h-4 w-4 text-accent-text" />
+                    {t(contact.blogLabel)}
                   </span>
-                </span>
-                <ExternalLink className="h-3.5 w-3.5 text-ink-muted" />
-              </a>
+                  <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-        <footer className="mt-10 flex flex-col justify-between gap-2 border-t border-rule pt-6 text-[12.5px] text-ink-muted sm:flex-row sm:items-center">
-          <p className="font-mono">
+        <footer className="mt-8 flex flex-col justify-between gap-2 text-[12px] text-slate-500 sm:flex-row sm:items-center">
+          <p>
             © {new Date().getFullYear()} {t(profile.name)} ({t(profile.altName)}) · {profile.role}
           </p>
           <p>{t(contact.footer)}</p>
