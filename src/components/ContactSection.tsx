@@ -24,8 +24,10 @@ export function ContactSection() {
         <div className="crop-frame border border-rule-strong bg-paper p-6 sm:p-10">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal-text">
-                {t(contact.kicker)}
+              <p className="flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal-text">
+                <span className="text-ink">§05</span>
+                <span aria-hidden="true" className="h-px w-6 bg-rule-strong" />
+                <span>{t(contact.kicker)}</span>
               </p>
               <h2 className="mt-2.5 text-[clamp(1.7rem,3vw,2.35rem)] font-bold leading-[1.2] tracking-[-0.025em] text-ink">
                 {t(contact.title)}

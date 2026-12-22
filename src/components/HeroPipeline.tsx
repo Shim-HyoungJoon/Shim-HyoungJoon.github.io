@@ -3,79 +3,103 @@ import { hero } from '../content/site'
 import { useLang } from '../lib/i18n'
 
 /**
- * Hand-crafted schematic SVG representing the AX "Signal Path":
- * Input → Model → Guardrail → Human Gate → Output, with a feedback return loop.
+ * The AX "Signal Path": Input → Model → Guardrail → Human gate → Output,
+ * with a feedback loop from the human gate back into the model.
+ * Desktop/tablet: interactive SVG schematic. Phones: a legible vertical list.
  */
+
+// Geometry (viewBox 680 × 180)
+const XS = [72, 206, 340, 474, 608]
+const CY = 88
+const BOX_HALF = 50 // rect half-width
+const GATE_R = 42 // diamond half-diagonal
+const INDEX_Y = -54 // shared baseline for the 01–05 labels
+const LOOP_Y = 158
+
 export function HeroPipeline() {
   const { t } = useLang()
   const [active, setActive] = useState<string>('guard')
 
   const nodes = hero.pipeline
-  const activeNode = nodes.find((n) => n.id === active) ?? nodes[2]
+  const activeIdx = Math.max(0, nodes.findIndex((n) => n.id === active))
+  const activeNode = nodes[activeIdx]
 
-  // Node center positions in a 680x200 viewBox
-  const xs = [72, 206, 340, 474, 608]
-  const cy = 84
+  const halfWidth = (i: number) => (nodes[i].id === 'human' ? GATE_R : BOX_HALF)
 
   return (
-    <div className="crop-frame border border-rule-strong bg-surface p-4 sm:p-5">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-2.5">
-        <span className="font-mono text-[11px] font-medium tracking-wide text-ink-muted">
-          {t(hero.figure)}
+    <figure className="crop-frame border border-rule-strong bg-surface p-4 sm:p-5">
+      <figcaption className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-2.5">
+        <span className="font-mono text-[11px] font-medium tracking-wide text-ink-muted">{t(hero.figure)}</span>
+        <span className="hidden items-center gap-1.5 font-mono text-[11px] text-signal-text sm:inline-flex">
+          <span aria-hidden="true" className="signal-dot h-2 w-2 rounded-full bg-signal" />
+          {String(activeIdx + 1).padStart(2, '0')} · {t(activeNode.label)}
         </span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-signal-text">
-          <span className="signal-dot h-2 w-2 rounded-full bg-signal" />
-          ACTIVE · {t(activeNode.label)}
-        </span>
-      </div>
+      </figcaption>
 
+      {/* Phones: vertical, fully legible list */}
+      <ol className="relative space-y-2 sm:hidden">
+        {nodes.map((node, i) => {
+          const hot = node.id === 'guard' || node.id === 'human'
+          return (
+            <li key={node.id} className="relative flex items-center gap-3">
+              {i < nodes.length - 1 && (
+                <span aria-hidden="true" className="absolute left-[15px] top-8 h-[calc(100%-1rem)] w-px bg-rule-strong" />
+              )}
+              <span
+                className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center font-mono text-[11px] font-semibold ${
+                  node.id === 'human'
+                    ? 'rotate-45 border-[1.5px] border-ink bg-surface'
+                    : node.id === 'guard'
+                      ? 'rounded-[3px] bg-signal-text text-paper'
+                      : 'rounded-[3px] border-[1.5px] border-ink bg-paper text-ink'
+                }`}
+              >
+                <span className={node.id === 'human' ? '-rotate-45' : ''}>{String(i + 1).padStart(2, '0')}</span>
+              </span>
+              <span className="min-w-0">
+                <span className={`block text-[14.5px] font-semibold ${hot ? 'text-signal-text' : 'text-ink'}`}>
+                  {t(node.label)}
+                </span>
+                <span className="block text-[12.5px] text-ink-muted">{t(node.hint)}</span>
+              </span>
+            </li>
+          )
+        })}
+        <li className="pl-11 font-mono text-[10.5px] text-signal-text">↺ {t(hero.feedback)}</li>
+      </ol>
+
+      {/* Tablet & desktop: interactive schematic */}
       <svg
-        viewBox="0 0 680 184"
-        role="img"
+        viewBox="0 0 680 180"
+        role="group"
         aria-label={t(hero.figure)}
-        className="h-auto w-full select-none overflow-visible"
+        className="hidden h-auto w-full select-none overflow-visible sm:block"
       >
         <defs>
-          <marker
-            id="sig-arrow"
-            viewBox="0 0 10 10"
-            refX="8.5"
-            refY="5"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto-start-reverse"
-          >
-            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--signal)" />
+          <marker id="sig-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--signal)" />
           </marker>
-          <marker
-            id="ink-arrow"
-            viewBox="0 0 10 10"
-            refX="8.5"
-            refY="5"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto-start-reverse"
-          >
-            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--ink)" />
+          <marker id="ink-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--ink)" />
           </marker>
         </defs>
 
-        {/* Subtle drafting baseline */}
-        <line x1="16" y1={cy} x2="664" y2={cy} stroke="var(--rule)" strokeWidth="1" strokeDasharray="3 4" />
+        {/* Drafting baseline */}
+        <line x1="12" y1={CY} x2="668" y2={CY} stroke="var(--rule)" strokeWidth="1" strokeDasharray="3 4" />
 
-        {/* Connectors */}
+        {/* Connectors (uniform 1.5 stroke; the guarded segment runs in the accent) */}
         {[0, 1, 2, 3].map((i) => {
-          const x1 = xs[i] + (i === 3 ? 44 : 50)
-          const x2 = xs[i + 1] - (i + 1 === 3 ? 46 : 52)
+          const x1 = XS[i] + halfWidth(i) + 4
+          const x2 = XS[i + 1] - halfWidth(i + 1) - 4
           const hot = i === 1 || i === 2
           return (
             <path
               key={i}
               pathLength={1}
-              d={`M ${x1} ${cy} L ${x2} ${cy}`}
+              d={`M ${x1} ${CY} L ${x2} ${CY}`}
               fill="none"
               stroke={hot ? 'var(--signal)' : 'var(--ink)'}
-              strokeWidth={hot ? 2 : 1.5}
+              strokeWidth="1.5"
               markerEnd={hot ? 'url(#sig-arrow)' : 'url(#ink-arrow)'}
               className="signal-line"
               style={{ animationDelay: `${0.08 * i}s` }}
@@ -83,123 +107,117 @@ export function HeroPipeline() {
           )
         })}
 
-        {/* Feedback return loop: Human gate → Model */}
+        {/* Feedback loop: human gate → model */}
         <path
           pathLength={1}
-          d={`M ${xs[3]} ${cy + 44} L ${xs[3]} 154 L ${xs[1]} 154 L ${xs[1]} ${cy + 30}`}
+          d={`M ${XS[3]} ${CY + GATE_R + 4} L ${XS[3]} ${LOOP_Y} L ${XS[1]} ${LOOP_Y} L ${XS[1]} ${CY + 24 + 4}`}
           fill="none"
           stroke="var(--signal)"
-          strokeWidth="1.25"
+          strokeWidth="1.5"
           strokeDasharray="4 4"
           markerEnd="url(#sig-arrow)"
-          opacity="0.8"
           className="signal-line"
           style={{ animationDelay: '0.35s' }}
         />
-        <rect x="278" y="142" width="124" height="22" rx="3" fill="var(--surface)" stroke="var(--rule)" />
-        <text
-          x="340"
-          y="157"
-          textAnchor="middle"
-          fontSize="10"
-          fontFamily="var(--font-mono)"
-          fill="var(--signal-text)"
-        >
-          FEEDBACK / EVAL
+        <rect x="276" y={LOOP_Y - 11} width="128" height="22" rx="3" fill="var(--surface)" stroke="var(--rule-strong)" />
+        <text x="340" y={LOOP_Y + 3.5} textAnchor="middle" fontSize="10" fontFamily="var(--font-mono)" fill="var(--signal-text)">
+          {t(hero.feedback)}
         </text>
 
         {/* Nodes */}
         {nodes.map((node, i) => {
-          const cx = xs[i]
           const isGate = node.id === 'human'
           const isGuard = node.id === 'guard'
           const isSel = active === node.id
-          const labelParts = isGate ? t(node.label).split(' ') : []
+          const words = t(node.label).split(' ')
 
           return (
             <g
               key={node.id}
-              transform={`translate(${cx}, ${cy})`}
+              transform={`translate(${XS[i]}, ${CY})`}
               onMouseEnter={() => setActive(node.id)}
               onFocus={() => setActive(node.id)}
               onClick={() => setActive(node.id)}
               tabIndex={0}
               role="button"
-              aria-label={`${t(node.label)}: ${t(node.hint)}`}
+              aria-pressed={isSel}
+              aria-label={`${String(i + 1).padStart(2, '0')} ${t(node.label)} — ${t(node.hint)}`}
               className="cursor-pointer outline-none"
             >
-              {/* Index tag */}
               <text
-                y={isGate ? -52 : -38}
+                y={INDEX_Y}
                 textAnchor="middle"
-                fontSize="9.5"
+                fontSize="10"
                 fontFamily="var(--font-mono)"
-                fill={isSel || isGuard || isGate ? 'var(--signal-text)' : 'var(--ink-muted)'}
+                fontWeight={isSel ? 600 : 400}
+                fill={isSel ? 'var(--signal-text)' : 'var(--ink-muted)'}
               >
-                0{i + 1}
+                {String(i + 1).padStart(2, '0')}
               </text>
 
               {isGate ? (
                 <polygon
-                  points="0,-42 42,0 0,42 -42,0"
+                  points={`0,${-GATE_R} ${GATE_R},0 0,${GATE_R} ${-GATE_R},0`}
                   fill={isSel ? 'var(--signal-soft)' : 'var(--surface)'}
-                  stroke={isSel ? 'var(--signal)' : 'var(--ink)'}
-                  strokeWidth={isSel ? 2.25 : 1.5}
+                  stroke={isSel ? 'var(--signal-text)' : 'var(--ink)'}
+                  strokeWidth={isSel ? 2 : 1.5}
                 />
               ) : (
                 <rect
-                  x="-50"
+                  x={-BOX_HALF}
                   y="-24"
-                  width="100"
+                  width={BOX_HALF * 2}
                   height="48"
                   rx="4"
                   fill={isGuard ? 'var(--signal-text)' : isSel ? 'var(--ink)' : 'var(--paper)'}
-                  stroke={isGuard || isSel ? 'var(--signal-text)' : 'var(--ink)'}
+                  stroke={isGuard ? 'var(--signal-text)' : 'var(--ink)'}
                   strokeWidth={isSel ? 2 : 1.5}
                 />
               )}
 
-              {isGate && labelParts.length === 2 ? (
-                <text
-                  textAnchor="middle"
-                  fontSize="10.5"
-                  fontWeight="600"
-                  fontFamily="var(--font-sans)"
-                  fill="var(--ink)"
-                >
-                  <tspan x="0" y="-2.5">{labelParts[0]}</tspan>
-                  <tspan x="0" y="11.5">{labelParts[1]}</tspan>
-                </text>
-              ) : (
-                <text
-                  y="4"
-                  textAnchor="middle"
-                  fontSize="11.5"
-                  fontWeight="600"
-                  fontFamily="var(--font-sans)"
-                  fill={isGuard ? 'var(--paper)' : isSel && !isGate ? 'var(--paper)' : 'var(--ink)'}
-                >
-                  {t(node.label)}
-                </text>
+              {/* Selection tick under rectangular nodes (gate already has the feedback stem below it) */}
+              {isSel && !isGate && (
+                <line
+                  x1="-14"
+                  x2="14"
+                  y1="33"
+                  y2="33"
+                  stroke="var(--signal)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
               )}
+
+              <text
+                textAnchor="middle"
+                fontSize={isGate ? 10.5 : 12}
+                fontWeight="600"
+                fontFamily="var(--font-sans)"
+                fill={isGate ? 'var(--ink)' : isGuard || isSel ? 'var(--paper)' : 'var(--ink)'}
+              >
+                {isGate && words.length === 2 ? (
+                  <>
+                    <tspan x="0" y="-2.5">{words[0]}</tspan>
+                    <tspan x="0" y="11.5">{words[1]}</tspan>
+                  </>
+                ) : (
+                  <tspan x="0" y="4.5">{t(node.label)}</tspan>
+                )}
+              </text>
             </g>
           )
         })}
       </svg>
 
-      {/* Active node caption bar */}
-      <div className="mt-2 flex items-center justify-between gap-3 border-t border-rule pt-2.5 text-xs">
-        <div className="flex items-center gap-2">
-          <span className="font-mono font-semibold text-signal-text">
-            {String(nodes.findIndex((n) => n.id === activeNode.id) + 1).padStart(2, '0')}
-          </span>
+      {/* Active stage caption (tablet & desktop) */}
+      <div className="mt-3 hidden items-center justify-between gap-3 border-t border-rule pt-2.5 text-[12.5px] sm:flex" aria-live="polite">
+        <p className="flex items-baseline gap-2">
+          <span className="font-mono font-semibold text-signal-text">{String(activeIdx + 1).padStart(2, '0')}</span>
           <span className="font-semibold text-ink">{t(activeNode.label)}</span>
           <span className="text-ink-muted">— {t(activeNode.hint)}</span>
-        </div>
-        <span className="hidden font-mono text-[10.5px] text-ink-muted sm:inline">
-          HOVER / FOCUS NODE
-        </span>
+        </p>
+        <span className="font-mono text-[10.5px] text-ink-muted">{t(hero.figureHint)}</span>
       </div>
-    </div>
+    </figure>
   )
 }

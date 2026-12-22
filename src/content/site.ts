@@ -22,9 +22,10 @@ export const meta = {
   } satisfies L10n,
 }
 
+/** Same order as the page sections. */
 export const nav = [
-  { id: 'work', label: { ko: '프로젝트', en: 'Work' } },
   { id: 'approach', label: { ko: '접근 방식', en: 'Approach' } },
+  { id: 'work', label: { ko: '프로젝트', en: 'Work' } },
   { id: 'learning', label: { ko: '학습 기록', en: 'Learning' } },
   { id: 'stack', label: { ko: '기술', en: 'Stack' } },
   { id: 'contact', label: { ko: '연락', en: 'Contact' } },
@@ -32,9 +33,10 @@ export const nav = [
 
 export const hero = {
   eyebrow: { ko: 'AX ENGINEER · AI 전환 엔지니어', en: 'AX ENGINEER · AI TRANSFORMATION' } satisfies L10n,
+  /** Deliberate line breaks; `emphasis` is underlined in the signal accent. */
   headline: {
-    ko: ['AI 모델을', '팀이 믿고 쓰는 업무 흐름으로 바꿉니다.'],
-    en: ['I turn AI models into', 'workflows teams can trust.'],
+    ko: { lines: ['AI 모델을', '팀이 믿고 쓰는', '업무 흐름으로 바꿉니다.'], emphasis: '업무 흐름' },
+    en: { lines: ['I turn AI models', 'into workflows', 'teams can trust.'], emphasis: 'workflows' },
   },
   sub: {
     ko: '에이전트·LLM·ML 모델을 실제 업무 파이프라인에 연결하고, 가드레일과 비용, 사람의 검토 단계까지 함께 설계합니다.',
@@ -42,7 +44,9 @@ export const hero = {
   } satisfies L10n,
   ctaWork: { ko: '프로젝트 보기', en: 'View work' } satisfies L10n,
   ctaContact: { ko: '연락하기', en: 'Get in touch' } satisfies L10n,
-  figure: { ko: 'FIG. 01 — 업무 흐름의 신호 경로', en: 'FIG. 01 — Signal path of a trusted workflow' } satisfies L10n,
+  figure: { ko: 'FIG. 01 — 믿고 쓰는 업무 흐름의 신호 경로', en: 'FIG. 01 — Signal path of a trusted workflow' } satisfies L10n,
+  figureHint: { ko: '단계를 가리키면 설명이 바뀝니다', en: 'Hover or focus a stage' } satisfies L10n,
+  feedback: { ko: '피드백 · 평가', en: 'FEEDBACK / EVAL' } satisfies L10n,
   pipeline: [
     { id: 'input', label: { ko: '입력', en: 'Input' }, hint: { ko: '현업의 요청·데이터', en: 'Real requests & data' } },
     { id: 'model', label: { ko: '모델', en: 'Model' }, hint: { ko: 'LLM · ML · 생성 모델', en: 'LLM · ML · generative' } },
@@ -51,11 +55,27 @@ export const hero = {
     { id: 'output', label: { ko: '결과', en: 'Output' }, hint: { ko: '바로 쓰는 산출물', en: 'Ready-to-use result' } },
   ] satisfies { id: string; label: L10n; hint: L10n }[],
   proof: [
-    { value: '21', label: { ko: 'MCP 서버 도구 직접 구축', en: 'MCP server tools built solo' }, scope: 'personal' },
-    { value: 'A04', label: { ko: '6-에이전트 LangGraph 파이프라인의 테스트 에이전트', en: 'Test agent in a 6-agent LangGraph pipeline' }, scope: 'team' },
-    { value: '99.84%', label: { ko: 'Stage 1 XGBoost 악성 스크리닝 Recall (n=25,884)', en: 'Stage-1 XGBoost malware screening recall (n=25,884)' }, scope: 'personal' },
-    { value: '14', label: { ko: 'KDT 모듈: 풀스택 → AI · 에이전트', en: 'KDT modules: full-stack → AI & agents' }, scope: 'personal' },
-  ] satisfies { value: string; label: L10n; scope: 'personal' | 'team' }[],
+    {
+      value: '21',
+      label: { ko: '혼자 설계·구현한 MCP 서버 도구', en: 'MCP server tools, designed and built solo' },
+      tag: { ko: 'CueCraft Studio · 개인', en: 'CueCraft Studio · Solo' },
+    },
+    {
+      value: 'A04',
+      label: { ko: '6-에이전트 LangGraph 파이프라인에서 테스트 에이전트 전체 담당', en: 'Test agent I owned in a 6-agent LangGraph pipeline' },
+      tag: { ko: 'Orbit · 팀 프로젝트', en: 'Orbit · Team project' },
+    },
+    {
+      value: '99.84%',
+      label: { ko: '내가 만든 Stage 1 XGBoost의 악성코드 스크리닝 Recall (독립 테스트 25,884건)', en: 'Malware screening recall of my Stage-1 XGBoost (independent test, n=25,884)' },
+      tag: { ko: '악성코드 탐지 · 팀 프로젝트', en: 'Malware triage · Team project' },
+    },
+    {
+      value: '14',
+      label: { ko: '풀스택에서 AI · 에이전트까지 쌓은 KDT 학습 모듈', en: 'KDT study modules, from full-stack web to AI and agents' },
+      tag: { ko: 'KDT · 학습', en: 'KDT · Study' },
+    },
+  ] satisfies { value: string; label: L10n; tag: L10n }[],
 }
 
 export const about = {
@@ -70,8 +90,8 @@ export const about = {
       en: 'I studied Architectural Engineering at SeoulTech, where I got used to laying out complex structures on paper and designing within hard constraints.',
     },
     {
-      ko: '코리아AI아카데미의 LangChain 기반 AI 영상 객체 탐지 과정에서 Python과 웹, 딥러닝을 거쳐 에이전트까지 공부했고, 그 과정에서 만든 프로젝트들이 아래에 있습니다.',
-      en: 'At Korea AI Academy’s LangChain-based AI video analytics track, I worked my way from Python and the web through deep learning to AI agents — the projects below came out of that path.',
+      ko: '코리아AI아카데미의 LangChain 기반 AI 영상 객체 탐지 과정에서 Python과 웹, 딥러닝을 거쳐 에이전트까지 한 단계씩 쌓아 올렸습니다. 아래 프로젝트들은 그 과정에서 직접 부딪히며 만든 결과물입니다.',
+      en: 'At Korea AI Academy’s LangChain-based AI video analytics track, I built up step by step from Python and the web through deep learning to AI agents. The projects below are what I made along the way.',
     },
     {
       ko: '지금은 AI 모델을 실제로 굴러가는 업무 흐름으로 만드는 일에 집중합니다. 가드레일, 비용, 사람의 판단이 들어갈 자리를 처음부터 함께 설계합니다.',
@@ -209,7 +229,7 @@ export const workSection = {
 export const contact = {
   kicker: { ko: '연락', en: 'Contact' } satisfies L10n,
   title: {
-    ko: 'AI를 실제 업무에 붙이는 일, 함께 이야기해요.',
+    ko: 'AI를 실제 업무에 녹여 내는 일, 함께 이야기해요.',
     en: 'Let’s talk about putting AI to real work.',
   } satisfies L10n,
   body: {

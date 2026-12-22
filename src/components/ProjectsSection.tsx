@@ -5,6 +5,7 @@ import type { Project, ProjectId, Tier } from '../content/types'
 import { useLang } from '../lib/i18n'
 import { asset } from '../lib/url'
 import { MiniPipeline } from './MiniPipeline'
+import { SectionHeading } from './SectionHeading'
 
 type Props = { onOpenProject: (id: ProjectId) => void }
 
@@ -107,8 +108,8 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
           }`}
         >
           {project.metrics.slice(0, 4).map((m, i) => (
-            <div key={i} className="border border-rule bg-paper px-2.5 py-2">
-              <div className="flex items-baseline justify-between gap-1">
+            <div key={i} className="flex flex-col justify-between border border-rule bg-paper px-2.5 py-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-1">
                 <div className="tnum font-mono text-sm font-semibold text-ink">{m.value}</div>
                 {m.scope === 'team' && (
                   <span className="rounded-[2px] bg-tint px-1 py-0.5 font-mono text-[9.5px] font-medium text-ink-muted">
@@ -116,7 +117,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
                   </span>
                 )}
               </div>
-              <div className="mt-0.5 text-[11px] leading-[1.3] text-ink-muted">{t(m.label)}</div>
+              <div className="mt-1 text-[11px] leading-[1.35] text-ink-muted">{t(m.label)}</div>
             </div>
           ))}
         </div>
@@ -125,9 +126,9 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
       {project.id === 'malware' && project.metrics.length > 0 && (
         <div className="mt-4 grid grid-cols-3 gap-2">
           {project.metrics.slice(0, 3).map((m, i) => (
-            <div key={i} className="border border-rule bg-paper px-2.5 py-2">
+            <div key={i} className="flex flex-col justify-between border border-rule bg-paper px-2.5 py-2">
               <div className="tnum font-mono text-sm font-semibold text-ink">{m.value}</div>
-              <div className="mt-0.5 text-[10.5px] leading-[1.3] text-ink-muted">{t(m.label)}</div>
+              <div className="mt-1 text-[10.5px] leading-[1.35] text-ink-muted">{t(m.label)}</div>
             </div>
           ))}
         </div>
@@ -176,35 +177,28 @@ export function ProjectsSection({ onOpenProject }: Props) {
   return (
     <section id="work" className="border-b border-rule">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal-text">
-              {t(workSection.kicker)}
-            </p>
-            <h2 className="mt-2 text-[clamp(1.75rem,3vw,2.4rem)] font-bold leading-[1.2] tracking-[-0.025em] text-ink">
-              {t(workSection.title)}
-            </h2>
-            <p className="mt-3 max-w-[60ch] text-[15px] leading-[1.65] text-ink-muted">
-              {t(workSection.intro)}
-            </p>
-          </div>
-
-          {/* Legend */}
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[10.5px] text-ink-muted">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-[2px] bg-signal" />
-              {t(ui.ownedLegend)}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-[2px] border border-rule-strong bg-paper" />
-              {t(ui.teamLegend)}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rotate-45 border border-ink" />
-              {t(ui.gateLegend)}
-            </span>
-          </div>
-        </div>
+        <SectionHeading
+          index="02"
+          kicker={t(workSection.kicker)}
+          title={t(workSection.title)}
+          intro={t(workSection.intro)}
+          aside={
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[10.5px] text-ink-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-[2px] bg-signal-text" />
+                {t(ui.ownedLegend)}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-[2px] border border-rule-strong bg-paper" />
+                {t(ui.teamLegend)}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rotate-45 border border-ink" />
+                {t(ui.gateLegend)}
+              </span>
+            </div>
+          }
+        />
 
         <div className="mt-12 space-y-12">
           {TIERS.map((tier, tierIdx) => {

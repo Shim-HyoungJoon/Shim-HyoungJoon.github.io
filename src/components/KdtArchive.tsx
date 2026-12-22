@@ -1,6 +1,7 @@
 import { ArrowRight, ChevronDown, ExternalLink } from 'lucide-react'
 import { KDT_REPO, kdtFolderUrl, kdtPhases, learningSection } from '../content/kdt'
 import { useLang } from '../lib/i18n'
+import { SectionHeading } from './SectionHeading'
 
 type Props = {
   openPhases: Record<string, boolean>
@@ -14,29 +15,23 @@ export function KdtArchive({ openPhases, onTogglePhase, highlightedModule }: Pro
   return (
     <section id="learning" className="border-b border-rule">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal-text">
-              {t(learningSection.kicker)}
-            </p>
-            <h2 className="mt-2 text-[clamp(1.75rem,3vw,2.4rem)] font-bold leading-[1.2] tracking-[-0.025em] text-ink">
-              {t(learningSection.title)}
-            </h2>
-            <p className="mt-3 max-w-[60ch] text-[15px] leading-[1.65] text-ink-muted">
-              {t(learningSection.intro)}
-            </p>
-          </div>
-
-          <a
-            href={KDT_REPO}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-[4px] border border-rule-strong bg-surface px-3.5 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-ink"
-          >
-            {t(learningSection.repoLink)}
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-        </div>
+        <SectionHeading
+          index="03"
+          kicker={t(learningSection.kicker)}
+          title={t(learningSection.title)}
+          intro={t(learningSection.intro)}
+          aside={
+            <a
+              href={KDT_REPO}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-[4px] border border-rule-strong bg-surface px-3.5 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-ink"
+            >
+              {t(learningSection.repoLink)}
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          }
+        />
 
         {/* Visual 4-phase progression strip */}
         <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4">

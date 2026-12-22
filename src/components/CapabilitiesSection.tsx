@@ -2,6 +2,7 @@ import { skillGroups, stackSection } from '../content/capabilities'
 import { projectById } from '../content/projects'
 import type { ProjectId } from '../content/types'
 import { useLang } from '../lib/i18n'
+import { SectionHeading } from './SectionHeading'
 
 type Props = {
   onOpenProject: (id: ProjectId) => void
@@ -14,17 +15,12 @@ export function CapabilitiesSection({ onOpenProject, onJumpToKdt }: Props) {
   return (
     <section id="stack" className="border-b border-rule">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <div>
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal-text">
-            {t(stackSection.kicker)}
-          </p>
-          <h2 className="mt-2 text-[clamp(1.75rem,3vw,2.4rem)] font-bold leading-[1.2] tracking-[-0.025em] text-ink">
-            {t(stackSection.title)}
-          </h2>
-          <p className="mt-3 max-w-[60ch] text-[15px] leading-[1.65] text-ink-muted">
-            {t(stackSection.intro)}
-          </p>
-        </div>
+        <SectionHeading
+          index="04"
+          kicker={t(stackSection.kicker)}
+          title={t(stackSection.title)}
+          intro={t(stackSection.intro)}
+        />
 
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
           {skillGroups.map((group, gi) => (

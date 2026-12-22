@@ -3,6 +3,7 @@ import { about, principles, ui } from '../content/site'
 import { projectById } from '../content/projects'
 import type { ProjectId } from '../content/types'
 import { useLang } from '../lib/i18n'
+import { SectionHeading } from './SectionHeading'
 
 type Props = { onOpenProject: (id: ProjectId) => void }
 
@@ -12,20 +13,18 @@ export function AboutApproach({ onOpenProject }: Props) {
   return (
     <section id="approach" className="border-b border-rule">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Header + Bio */}
-          <div className="lg:col-span-7">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal-text">
-              {t(about.kicker)}
-            </p>
-            <h2 className="mt-2.5 text-[clamp(1.75rem,3vw,2.4rem)] font-bold leading-[1.2] tracking-[-0.025em] text-ink">
-              {t(about.title)}
-            </h2>
-            <div className="mt-6 space-y-4 text-[15.5px] leading-[1.75] text-ink-muted">
-              {about.bio.map((p, i) => (
-                <p key={i}>{t(p)}</p>
-              ))}
-            </div>
+        <SectionHeading
+          index="01"
+          kicker={t(about.kicker)}
+          title={t(about.title)}
+        />
+
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Bio */}
+          <div className="space-y-4 text-[15.5px] leading-[1.8] text-ink-muted lg:col-span-7">
+            {about.bio.map((p, i) => (
+              <p key={i}>{t(p)}</p>
+            ))}
           </div>
 
           {/* Education & Training spec sheet */}

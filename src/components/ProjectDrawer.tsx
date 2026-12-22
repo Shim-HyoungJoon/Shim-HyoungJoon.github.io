@@ -201,7 +201,7 @@ export function ProjectDrawer({ projectId, onClose, onSelect }: Props) {
               <MiniPipeline nodes={project.pipeline} />
               <div className="mt-2 flex flex-wrap items-center gap-3 font-mono text-[10.5px] text-ink-muted">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-[2px] bg-signal" />
+                  <span className="h-2.5 w-2.5 rounded-[2px] bg-signal-text" />
                   {t(ui.ownedLegend)}
                 </span>
                 <span className="inline-flex items-center gap-1.5">

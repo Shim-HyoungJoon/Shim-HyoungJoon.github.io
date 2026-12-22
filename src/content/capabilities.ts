@@ -52,14 +52,14 @@ export const skillGroups: SkillGroup[] = [
       { name: 'React · Vite', evidence: [{ project: 'outstagram' }, { project: 'potato-land' }, { kdt: 8 }] },
       { name: 'Next.js · TypeScript', evidence: [{ kdt: 9 }] },
       { name: 'Web Audio API', evidence: [{ project: 'cuecraft' }] },
-      { name: 'Figma UI design', evidence: [{ project: 'potato-land' }, { project: 'outstagram' }] },
+      { name: 'UI design · Figma', evidence: [{ project: 'potato-land' }, { project: 'outstagram' }] },
     ],
   },
 ]
 
 export const stackSection = {
   kicker: { ko: '기술', en: 'Capabilities' } satisfies L10n,
-  title: { ko: '근거가 있는 기술만 적었습니다', en: 'Skills, each with its evidence' } satisfies L10n,
+  title: { ko: '근거가 있는 기술만 적었습니다', en: 'Every skill comes with evidence' } satisfies L10n,
   intro: {
     ko: '숙련도 막대 대신, 각 기술을 직접 써 본 프로젝트와 학습 모듈을 연결했습니다. 칩을 누르면 해당 근거로 이동합니다.',
     en: 'No skill bars — each skill links to the project or study module where I actually used it. Click a chip to jump to the evidence.',
