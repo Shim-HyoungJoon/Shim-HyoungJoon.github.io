@@ -12,8 +12,10 @@ export type KdtModule = {
 
 export type KdtPhase = {
   id: string
+  step: string
   range: string
   title: L10n
+  keywords: L10n
   summary: L10n
   modules: KdtModule[]
 }
@@ -24,8 +26,10 @@ export const kdtFolderUrl = tree
 export const kdtPhases: KdtPhase[] = [
   {
     id: 'foundations',
+    step: '01',
     range: '01–03',
-    title: { ko: '기초 · 데이터', en: 'Foundations & data' },
+    title: { ko: '기초', en: 'Foundations' },
+    keywords: { ko: 'Python · 데이터 분석 · MySQL', en: 'Python · Data Analysis · MySQL' },
     summary: { ko: 'Python, 데이터 분석, 데이터베이스', en: 'Python, data analysis, databases' },
     modules: [
       {
@@ -54,8 +58,10 @@ export const kdtPhases: KdtPhase[] = [
   },
   {
     id: 'web',
+    step: '02',
     range: '04–09',
-    title: { ko: '웹 풀스택', en: 'Full-stack web' },
+    title: { ko: '웹 풀스택', en: 'Full-stack Web' },
+    keywords: { ko: 'HTML/CSS · JS · Node · React · Next.js', en: 'HTML/CSS · JS · Node · React · Next.js' },
     summary: { ko: 'HTML/CSS부터 React, Next.js까지', en: 'From HTML/CSS to React and Next.js' },
     modules: [
       {
@@ -97,8 +103,10 @@ export const kdtPhases: KdtPhase[] = [
   },
   {
     id: 'ai',
+    step: '03',
     range: '10–13',
-    title: { ko: 'AI · 딥러닝', en: 'AI & deep learning' },
+    title: { ko: 'AI · 딥러닝', en: 'AI & Deep Learning' },
+    keywords: { ko: 'PyTorch · YOLOv11 · NLP · 강화학습', en: 'PyTorch · YOLOv11 · NLP · RL' },
     summary: { ko: '머신러닝, 컴퓨터 비전, NLP, 멀티모달 · 강화학습', en: 'ML, computer vision, NLP, multimodal & RL' },
     modules: [
       {
@@ -130,8 +138,10 @@ export const kdtPhases: KdtPhase[] = [
   },
   {
     id: 'agents',
+    step: '04',
     range: '14',
-    title: { ko: '에이전트', en: 'AI agents' },
+    title: { ko: 'AI 에이전트', en: 'AI Agents' },
+    keywords: { ko: 'RAG · LangGraph · Qwen3-ASR · 멀티에이전트', en: 'RAG · LangGraph · Qwen3-ASR · Multi-agent' },
     summary: { ko: 'RAG, LangGraph, 멀티 에이전트', en: 'RAG, LangGraph, multi-agent systems' },
     modules: [
       {
@@ -150,18 +160,20 @@ export const kdtPhases: KdtPhase[] = [
 
 export const learningSection = {
   kicker: { ko: '학습 기록 · KDT', en: 'Learning archive · KDT' } satisfies L10n,
-  title: { ko: '공부했던 내용', en: 'What I studied' } satisfies L10n,
-  intro: {
-    ko: '코리아AI아카데미 KDT 과정에서 공부한 내용을 정리한 저장소입니다. 14개 모듈이 기초 → 웹 → AI → 에이전트 순서로 쌓였습니다.',
-    en: 'My study repository from the Korea AI Academy KDT track — 14 modules stacked from foundations to web, AI and finally agents.',
+  title: { ko: '공부했던 내용 · KDT 학습 로드맵', en: 'Learning Roadmap · KDT' } satisfies L10n,
+  subtitle: {
+    ko: '코리아AI아카데미 강남점 · 랭체인을 활용한 AI영상 객체 탐지 분석 플랫폼 구축과정 (2026.05 – 2026.12) · 14개 모듈 · 622개 파일',
+    en: 'Korea AI Academy Gangnam · LangChain AI Video Object Detection & Analysis Platform Track (May – Dec 2026) · 14 modules · 622 files',
   } satisfies L10n,
+  bridgeLabel: { ko: '학습 → 실제 프로젝트 연결', en: 'Study → Shipped projects' } satisfies L10n,
   bridge: {
-    ko: '14번 에이전트 모듈의 LangGraph · 멀티 에이전트 실습과 9번의 AI 코딩 규칙 작성 경험이 Orbit과 CueCraft Studio로 이어졌습니다.',
-    en: 'The LangGraph and multi-agent labs in module 14, plus writing AI coding rules in module 9, led directly to Orbit and CueCraft Studio.',
+    ko: '09_Nextjs(AGENTS.md · .cursor/rules)와 14_Agent(LangGraph · 멀티에이전트) 실습이 실제 프로젝트로 바로 이어졌습니다.',
+    en: 'Labs in 09_Nextjs (AGENTS.md · .cursor/rules) and 14_Agent (LangGraph · multi-agent) carried directly into shipped projects.',
   } satisfies L10n,
-  repoLink: { ko: 'KDT 저장소 보기', en: 'Open the KDT repository' } satisfies L10n,
+  repoLink: { ko: 'KDT 저장소 보기', en: 'Open KDT repo' } satisfies L10n,
   folderLink: { ko: '폴더 보기', en: 'Open folder' } satisfies L10n,
-  modulesCount: { ko: (n: number) => `모듈 ${n}개`, en: (n: number) => `${n} module${n > 1 ? 's' : ''}` },
-  expand: { ko: '펼치기', en: 'Expand' } satisfies L10n,
-  collapse: { ko: '접기', en: 'Collapse' } satisfies L10n,
+  modulesLabel: {
+    ko: (range: string) => `모듈 ${range}`,
+    en: (range: string) => (range.includes('–') ? `Modules ${range}` : `Module ${range}`),
+  },
 }

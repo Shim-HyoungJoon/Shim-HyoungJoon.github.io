@@ -24,7 +24,8 @@ export const meta = {
 
 export const nav = [
   { id: 'projects', label: { ko: '프로젝트', en: 'Projects' } },
-  { id: 'about', label: { ko: '소개 · KDT', en: 'About & KDT' } },
+  { id: 'about', label: { ko: '소개 · 기술', en: 'About & Stack' } },
+  { id: 'learning', label: { ko: '공부자료', en: 'KDT Roadmap' } },
   { id: 'contact', label: { ko: '연락', en: 'Contact' } },
 ] satisfies { id: string; label: L10n }[]
 
@@ -43,8 +44,12 @@ export const hero = {
 export const projectsSection = {
   title: { ko: '대표 프로젝트', en: 'Selected Projects' } satisfies L10n,
   subtitle: {
-    ko: 'GitHub 고정 저장소 6개입니다. 카드를 누르면 아키텍처, 가드레일, 검증 수치를 자세히 볼 수 있습니다.',
-    en: 'Six pinned GitHub projects. Click any card for architecture, guardrails and verified results.',
+    ko: '왼쪽에서 프로젝트를 선택하면 핵심 결과와 담당 역할을 바로 확인할 수 있습니다.',
+    en: 'Select any of the six pinned projects to preview highlights, roles and verified metrics.',
+  } satisfies L10n,
+  viewFull: {
+    ko: '상세 아키텍처 · 전체 보기',
+    en: 'View full case study & architecture',
   } satisfies L10n,
   filters: {
     all: { ko: '전체', en: 'All' },

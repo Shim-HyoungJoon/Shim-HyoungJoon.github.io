@@ -20,29 +20,42 @@ function initialProject(): ProjectId | null {
 
 export default function App() {
   const { t } = useLang()
-  const [selectedProject, setSelectedProject] = useState<ProjectId | null>(initialProject)
+  const [activeProjectId, setActiveProjectId] = useState<ProjectId>(() => initialProject() ?? 'cuecraft')
+  const [drawerProjectId, setDrawerProjectId] = useState<ProjectId | null>(initialProject)
   const [activePhase, setActivePhase] = useState<string>('agents')
   const [highlightedModule, setHighlightedModule] = useState<number | null>(null)
 
-  const openProject = useCallback((id: ProjectId) => {
-    setSelectedProject(id)
+  const openDrawer = useCallback((id: ProjectId) => {
+    setActiveProjectId(id)
+    setDrawerProjectId(id)
     writeParam('project', id, 'push')
   }, [])
 
   const selectProjectInDrawer = useCallback((id: ProjectId) => {
-    setSelectedProject(id)
+    setActiveProjectId(id)
+    setDrawerProjectId(id)
     writeParam('project', id, 'replace')
   }, [])
 
-  const closeProject = useCallback(() => {
-    setSelectedProject(null)
+  const closeDrawer = useCallback(() => {
+    setDrawerProjectId(null)
     writeParam('project', null, 'replace')
+  }, [])
+
+  // Jump from KDT bridge chips cleanly to #projects and select the target tab
+  const jumpToProject = useCallback((id: ProjectId) => {
+    setActiveProjectId(id)
+    document.getElementById('projects')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    })
   }, [])
 
   useEffect(() => {
     const onPop = () => {
-      const id = readParam('project')
-      setSelectedProject(projectById(id)?.id ?? null)
+      const id = projectById(readParam('project'))?.id ?? null
+      setDrawerProjectId(id)
+      if (id) setActiveProjectId(id)
     }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
@@ -74,19 +87,24 @@ export default function App() {
 
       <main id="main">
         <Hero />
-        <ProjectsSection onOpenProject={openProject} />
-        <AboutSection onOpenProject={openProject} onJumpToKdt={jumpToKdt} />
+        <ProjectsSection
+          activeProjectId={activeProjectId}
+          onSelectProject={setActiveProjectId}
+          onOpenDrawer={openDrawer}
+        />
+        <AboutSection onOpenProject={openDrawer} onJumpToKdt={jumpToKdt} />
         <KdtArchive
           activePhase={activePhase}
           onSelectPhase={setActivePhase}
           highlightedModule={highlightedModule}
+          onJumpToProject={jumpToProject}
         />
         <ContactSection />
       </main>
 
       <ProjectDrawer
-        projectId={selectedProject}
-        onClose={closeProject}
+        projectId={drawerProjectId}
+        onClose={closeDrawer}
         onSelect={selectProjectInDrawer}
       />
     </div>

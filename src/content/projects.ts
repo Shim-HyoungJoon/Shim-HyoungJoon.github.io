@@ -17,6 +17,7 @@ export const projects: Project[] = [
       ko: '개인 100% · MCP 도구 21개 · Modal CPU/L4 GPU',
       en: '100% solo · 21 MCP tools · Modal CPU/L4 GPU',
     },
+    tabTag: { ko: '개인 100% · MCP 도구 21개', en: 'Solo · 21 MCP tools' },
     team: { solo: true },
     role: {
       ko: '기획 · 설계 · 구현 · 인프라 전부 (개인 프로젝트)',
@@ -107,6 +108,7 @@ export const projects: Project[] = [
       ko: 'A04 테스트 에이전트 전체 · 브리프 문서 생성',
       en: 'Full A04 Test Agent pipeline · brief doc generation',
     },
+    tabTag: { ko: '팀 · 5명 · A04 테스트 에이전트', en: 'Team · 5 · A04 Test Agent' },
     team: { solo: false, size: 5 },
     role: {
       ko: 'A04 테스트 에이전트 전체 파이프라인 + 기획 브리프 문서 생성(JSON → Word/PDF)',
@@ -194,6 +196,7 @@ export const projects: Project[] = [
       ko: 'Stage 1 XGBoost · Recall 99.84% (n=25,884)',
       en: 'Stage-1 XGBoost · Recall 99.84% (n=25,884)',
     },
+    tabTag: { ko: '팀 · 5명 · Recall 99.84%', en: 'Team · 5 · Recall 99.84%' },
     team: { solo: false, size: 5 },
     role: {
       ko: 'Stage 1 XGBoost 정적 분류 파이프라인 주도 + 프로젝트 전반 참여',
@@ -305,6 +308,7 @@ export const projects: Project[] = [
       ko: '에셋 · 특수 블록 + PPO 강화학습 실험',
       en: 'Assets & special blocks + PPO RL experiments',
     },
+    tabTag: { ko: '팀 · 4명 · PPO 강화학습', en: 'Team · 4 · PPO RL' },
     team: { solo: false, size: 4 },
     role: {
       ko: '게임 에셋 · 특수 블록 구현 + PPO 강화학습 실험',
@@ -410,6 +414,7 @@ export const projects: Project[] = [
       ko: '피그마 UI · 탐색/중고거래',
       en: 'Figma UI · browse/search & secondhand trading',
     },
+    tabTag: { ko: '팀 · 6명 · 리팩토링 예정', en: 'Team · 6 · Refactoring' },
     team: { solo: false, size: 6 },
     role: { ko: 'Figma UI 디자인 + 탐색 · 중고거래 기능', en: 'Figma UI design + browse/search & secondhand trading features' },
     stack: ['React 19', 'Vite', 'Node.js', 'Express 5', 'PostgreSQL', 'Redis', 'Socket.IO', 'Docker Compose', 'Figma'],
@@ -473,6 +478,7 @@ export const projects: Project[] = [
       ko: 'UI 디자인 · MyPage 풀스택',
       en: 'UI design · MyPage server & client',
     },
+    tabTag: { ko: '팀 · 6명 · 리팩토링 예정', en: 'Team · 6 · Refactoring' },
     team: { solo: false, size: 6 },
     role: { ko: 'UI 디자인 + 마이페이지 서버 · 클라이언트 구현', en: 'UI design + MyPage server and client' },
     stack: ['React 19', 'Vite', 'Node.js', 'Express 5', 'MongoDB Atlas', 'Mongoose', 'JWT', 'Multer'],

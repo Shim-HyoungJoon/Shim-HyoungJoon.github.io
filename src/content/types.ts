@@ -39,6 +39,8 @@ export type Project = {
   oneLiner: L10n
   /** Single crisp line shown on the showcase card: owned role + top verified outcome. */
   cardHighlight: L10n
+  /** Compact 1-line sub-tag shown inside the left project tab list. */
+  tabTag: L10n
   team: { solo: true } | { solo: false; size: number }
   role: L10n
   stack: string[]
