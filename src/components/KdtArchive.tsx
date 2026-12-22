@@ -22,7 +22,7 @@ export function KdtArchive({
 
   return (
     <section id="learning" className="border-b border-slate-100 bg-white">
-      <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+      <div className="mx-auto max-w-[1400px] px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-3xl">
@@ -111,7 +111,11 @@ export function KdtArchive({
         <div
           role="tabpanel"
           className={`mt-5 grid grid-cols-1 gap-4 ${
-            phase.modules.length === 1 ? 'md:grid-cols-1' : 'md:grid-cols-2'
+            phase.modules.length === 1
+              ? 'md:grid-cols-1'
+              : phase.modules.length >= 3
+                ? 'md:grid-cols-2 xl:grid-cols-3'
+                : 'md:grid-cols-2'
           }`}
         >
           {phase.modules.map((mod) => {

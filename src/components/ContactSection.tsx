@@ -20,10 +20,10 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="bg-white">
-      <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+      <div className="mx-auto max-w-[1400px] px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8 lg:p-10">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-            <div className="max-w-md">
+            <div className="max-w-xl">
               <h2 className="text-[1.35rem] font-bold tracking-tight text-slate-900">
                 {t(contact.title)}
               </h2>
@@ -32,7 +32,7 @@ export function ContactSection() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-2 sm:min-w-[320px]">
+            <div className="flex flex-col gap-2 sm:min-w-[360px]">
               <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5">
                 <a
                   href={`mailto:${profile.email}`}

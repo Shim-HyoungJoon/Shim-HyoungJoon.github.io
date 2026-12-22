@@ -10,7 +10,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         <a
           href="#top"
           className="text-[15px] font-bold tracking-tight text-slate-900 transition-colors hover:text-accent-text"

@@ -10,7 +10,7 @@ export function Hero() {
 
   return (
     <section id="top" aria-labelledby="hero-title" className="border-b border-slate-100">
-      <div className="mx-auto max-w-5xl px-5 pb-8 pt-9 sm:px-8 sm:pb-9 sm:pt-11">
+      <div className="mx-auto max-w-[1400px] px-5 pb-8 pt-9 sm:px-8 sm:pb-9 sm:pt-11 lg:px-12">
         <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8 md:gap-10">
           <div className="h-40 w-32 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-xs sm:h-[200px] sm:w-[160px] md:h-[220px] md:w-[176px]">
             <img
@@ -43,7 +43,7 @@ export function Hero() {
               {t(hero.headline)}
             </h1>
 
-            <p className="mt-2 max-w-[60ch] text-[14.5px] leading-[1.65] text-slate-600 sm:text-[15px]">
+            <p className="mt-2 max-w-[72ch] text-[14.5px] leading-[1.65] text-slate-600 sm:text-[15.5px]">
               {t(hero.intro)}
             </p>
 

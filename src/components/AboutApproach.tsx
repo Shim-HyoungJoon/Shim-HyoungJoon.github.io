@@ -15,8 +15,8 @@ export function AboutSection({ onOpenProject, onJumpToKdt }: Props) {
 
   return (
     <section id="about" className="border-b border-slate-100 bg-slate-50/70">
-      <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-14">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto max-w-[1400px] px-5 py-12 sm:px-8 sm:py-14 lg:px-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left: Bio + Education & KDT timeline */}
           <div className="lg:col-span-5">
             <h2 className="text-[1.35rem] font-bold tracking-tight text-slate-900">

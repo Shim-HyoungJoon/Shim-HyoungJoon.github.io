@@ -89,7 +89,7 @@ export function ProjectsSection({
 
   return (
     <section id="projects" className="border-b border-slate-100 bg-white">
-      <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-12">
+      <div className="mx-auto max-w-[1400px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
         <div className="mb-6">
           <h2 className="text-[1.35rem] font-bold tracking-tight text-slate-900 sm:text-[1.5rem]">
             {t(projectsSection.title)}
@@ -137,13 +137,13 @@ export function ProjectsSection({
         </div>
 
         {/* Desktop split: Left 6-project tab list + Right active showcase panel */}
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left Column (desktop only) */}
           <div
             role="tablist"
             aria-orientation="vertical"
             aria-label={t(projectsSection.title)}
-            className="hidden space-y-5 lg:col-span-4 lg:block"
+            className="hidden space-y-5 lg:col-span-4 lg:block xl:col-span-3"
           >
             <div>
               <p className="mb-2 px-1 font-mono text-[11px] font-semibold uppercase tracking-wide text-slate-500">
@@ -165,10 +165,10 @@ export function ProjectsSection({
             id="proj-showcase-panel"
             role="tabpanel"
             aria-labelledby={`proj-tab-${active.id}`}
-            className="overflow-hidden rounded-2xl border border-slate-200 bg-white lg:col-span-8"
+            className="overflow-hidden rounded-2xl border border-slate-200 bg-white lg:col-span-8 xl:col-span-9"
           >
-            {/* Top 16:10 visual preview */}
-            <div className="group aspect-[16/10] w-full overflow-hidden border-b border-slate-100">
+            {/* Top wide visual preview */}
+            <div className="group aspect-[16/10] w-full overflow-hidden border-b border-slate-100 lg:aspect-auto lg:h-[340px] xl:h-[370px]">
               <ProjectCardVisual id={active.id} />
             </div>
 
