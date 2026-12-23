@@ -492,27 +492,40 @@ export const projects: Project[] = [
       en: 'A secondhand marketplace combining fixed-price sales, live auctions, 1:1 chat and notifications.',
     },
     cardHighlight: {
-      ko: '피그마 UI · 탐색/중고거래',
-      en: 'Figma UI · browse/search & secondhand trading',
+      ko: 'Figma 전체 UI 디자인 · Socket.IO 실시간 1:1 채팅',
+      en: 'Full-service Figma UI design · Socket.IO real-time 1:1 chat',
     },
     tabTag: { ko: '팀 · 6명 · 리팩토링 예정', en: 'Team · 6 · Refactoring' },
     team: { solo: false, size: 6 },
-    role: { ko: 'Figma UI 디자인 + 탐색 · 중고거래 기능', en: 'Figma UI design + browse/search & secondhand trading features' },
-    stack: ['React 19', 'Vite', 'Node.js', 'Express 5', 'PostgreSQL', 'Redis', 'Socket.IO', 'Docker Compose', 'Figma'],
+    role: {
+      ko: 'Figma UI 디자인 + Socket.IO 실시간 1:1 채팅 기능',
+      en: 'Figma UI design + Socket.IO real-time 1:1 chat',
+    },
+    stack: ['React 19', 'Vite', 'Socket.IO', 'Node.js', 'Express 5', 'PostgreSQL', 'Redis', 'Docker Compose', 'Figma'],
     pipeline: [
       { id: 'figma', label: { ko: 'Figma UI', en: 'Figma UI' }, owned: true },
-      { id: 'browse', label: { ko: '탐색 · 거래', en: 'Browse · trade' }, owned: true },
+      { id: 'chat-ui', label: { ko: 'React 채팅 UI', en: 'React Chat UI' }, owned: true },
+      { id: 'live', label: { ko: 'Socket.IO 실시간', en: 'Socket.IO live' }, owned: true },
       { id: 'api', label: { ko: 'Express API', en: 'Express API' } },
       { id: 'db', label: { ko: 'PostgreSQL · Redis', en: 'PostgreSQL · Redis' } },
-      { id: 'live', label: { ko: 'Socket.IO 실시간', en: 'Socket.IO live' } },
     ],
     problem: {
       ko: '중고거래 · 경매 · 채팅 · 알림 · 결제가 각각 따로 놀면 사용자는 흐름이 끊기고, 실시간 상태를 일관되게 유지하기도 어렵습니다.',
       en: 'When trading, auctions, chat, notifications and payments live in separate silos, the user journey breaks and real-time state is hard to keep consistent.',
     },
     built: [
-      { ko: '서비스 전체 화면의 Figma UI 디자인', en: 'Figma UI design for the service' },
-      { ko: '상품 탐색 · 중고거래 기능 구현', en: 'Product browsing/search and secondhand trading features' },
+      {
+        ko: '서비스 전 영역(공통 · 메인 · 중고거래 · 경매 · 채팅/송금 · 마이페이지 · 관리자 · 마스코트)의 Figma UI 디자인',
+        en: 'Full-service Figma UI design across all areas (shared UI, home, marketplace, auctions, chat/payments, MyPage, admin and mascot)',
+      },
+      {
+        ko: 'Socket.IO 실시간 1:1 채팅 서버 구현 — chat:join / leave / message:send / read 이벤트, 방 참여자 검증, 경매↔채팅 룸 전환 및 미읽음 알림 카운트 트랜잭션 동기화',
+        en: 'Socket.IO real-time 1:1 chat server — chat:join / leave / message:send / read events, participant authorization, room switching and transactional unread-count sync',
+      },
+      {
+        ko: 'React 실시간 채팅 화면 구현 — 채팅방 목록 검색 · 페이지네이션, clientMessageId 기반 낙관적 UI 전송 · 실패 재전송 · 중복 병합, 멀티 이미지 업로드 및 송금 요청 연동',
+        en: 'React live chat UI — room search & pagination, clientMessageId optimistic send with retry & deduplication, multi-image upload and payment-request integration',
+      },
     ],
     architecture: {
       ko: '팀 시스템: React SPA와 Express 5 API, PostgreSQL(PLpgSQL 마이그레이션) + Redis 상태, Socket.IO 실시간 이벤트, JWT Access/Refresh(HttpOnly 쿠키), Docker Compose(dev / test / deploy)와 Node 내장 테스트 러너로 구성했습니다.',
@@ -520,6 +533,10 @@ export const projects: Project[] = [
     },
     guardrails: [
       { ko: 'API 명세와 ERD를 먼저 문서로 합의한 뒤 구현', en: 'API specs and the ERD were agreed in documents before implementation' },
+      {
+        ko: '소켓 입장 · 메시지 전송 시 채팅방 참여자 권한 검증, clientMessageId 중복 방지 및 전송 실패 시 재전송 복구',
+        en: 'Participant checks on socket join/send, clientMessageId deduplication and one-click retry on send failure',
+      },
       { ko: 'HttpOnly 쿠키 기반 토큰 갱신 (팀 시스템)', en: 'HttpOnly-cookie token refresh (team system)' },
     ],
     metrics: [],
@@ -527,39 +544,39 @@ export const projects: Project[] = [
       src: 'images/captures/potato-main.webp',
       alt: { ko: '감자나라 메인 홈 실제 실행 화면', en: 'Potato Land live home screen' },
       caption: {
-        ko: '실제 실행 화면 — 감자나라 메인 홈: 마스코트 히어로 배너, 중고거래·경매장 진입 및 인기순 카드 그리드.',
-        en: 'Live capture — Potato Land home screen with mascot hero banner, marketplace & auction entry points, and popular listings.',
+        ko: '실제 실행 화면 — Figma 디자인을 바탕으로 구현된 감자나라 메인 홈: 마스코트 히어로 배너, 중고거래·경매장·채팅 진입.',
+        en: 'Live capture — Potato Land home screen built from the Figma design system with mascot hero banner and marketplace/auction/chat navigation.',
       },
       fit: 'cover',
     },
     storyImages: [
       {
         placement: 'built',
-        src: 'images/captures/potato-search.webp',
-        alt: { ko: '감자나라 중고거래 탐색·검색 화면', en: 'Potato Land used-goods search screen' },
+        src: 'images/captures/potato-chat.webp',
+        alt: { ko: '감자나라 Socket.IO 실시간 1:1 채팅 실제 실행 화면', en: 'Potato Land live Socket.IO 1:1 chat screen' },
         caption: {
-          ko: '직접 구현한 중고거래 탐색·검색 화면 — 키워드 검색, 카테고리 필터, 정렬 및 상태 배지 카드 목록.',
-          en: 'Owned secondhand marketplace search screen — keyword search, category filter pills, sorting, and live status badge cards.',
+          ko: '직접 구현한 Socket.IO 실시간 1:1 채팅 실행 화면 — 연결 상태 배지, 채팅방 검색·미읽음 배지, 실시간 메시지·송금 요청 카드 및 이미지 전송.',
+          en: 'Owned Socket.IO real-time 1:1 chat screen — live connection pill, room search & unread badges, real-time messages, payment-request cards and image upload.',
         },
         fit: 'cover',
       },
       {
         placement: 'built',
-        src: 'images/captures/potato-detail.webp',
-        alt: { ko: '감자나라 상품 상세 화면', en: 'Potato Land listing detail screen' },
+        src: 'images/captures/potato-figma-chat.webp',
+        alt: { ko: '감자나라 채팅 화면 Figma UI 디자인 시안', en: 'Potato Land chat screen Figma UI design' },
         caption: {
-          ko: '상품 상세 화면 — 다중 이미지 갤러리, 상품 상태·희망 거래 장소, 판매자 평점, 찜 토글 및 채팅 진입.',
-          en: 'Listing detail screen — multi-image gallery, item condition & meetup location, seller rating card, favorite toggle, and chat CTA.',
+          ko: '직접 설계한 Figma 채팅 UI 시안 — 2단 대화 목록·상세 채팅방·상품 요약 카드·송금 요청 및 마스코트 레이아웃 정의.',
+          en: 'Owned Figma chat UI design — defining the 2-column room list, active thread, listing summary card, payment action and mascot layout.',
         },
-        fit: 'cover',
+        fit: 'contain',
       },
       {
         placement: 'architecture',
         src: 'images/potato-erd.webp',
         alt: { ko: '감자나라 PostgreSQL 13개 테이블 ERD', en: 'Potato Land 13-table PostgreSQL ERD' },
         caption: {
-          ko: '팀 설계 13개 테이블 PostgreSQL ERD — 회원·게시물·경매·거래·채팅·알림·리뷰 구조.',
-          en: 'Team-designed 13-table PostgreSQL ERD covering users, listings, auctions, transactions, chat, notifications and reviews.',
+          ko: '팀 설계 13개 테이블 PostgreSQL ERD — chat_rooms · chat_messages · notifications 포함 전체 거래·채팅 스키마.',
+          en: 'Team-designed 13-table PostgreSQL ERD including chat_rooms, chat_messages, notifications, listings, auctions and transactions.',
         },
         fit: 'contain',
       },

@@ -39,7 +39,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Docker · pytest · Playwright', evidence: [{ project: 'orbit' }] },
       { name: 'SQLite · MySQL', evidence: [{ project: 'cuecraft' }, { kdt: 3 }] },
       { name: 'PostgreSQL · Redis', evidence: [{ project: 'potato-land' }], viaTeam: true },
-      { name: 'Node.js · Express', evidence: [{ project: 'outstagram' }, { kdt: 7 }] },
+      { name: 'Node.js · Express · Socket.IO', evidence: [{ project: 'potato-land' }, { project: 'outstagram' }, { kdt: 7 }] },
     ],
   },
   {
