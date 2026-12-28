@@ -129,8 +129,8 @@ export const projects: Project[] = [
       ko: 'A04 테스트 에이전트 전체 · 브리프 문서 생성',
       en: 'Full A04 Test Agent pipeline · brief doc generation',
     },
-    tabTag: { ko: '팀 · 5명 · A04 테스트 에이전트', en: 'Team · 5 · A04 Test Agent' },
-    team: { solo: false, size: 5 },
+    tabTag: { ko: '팀 · 6명 · A04 테스트 에이전트', en: 'Team · 6 · A04 Test Agent' },
+    team: { solo: false, size: 6 },
     role: {
       ko: 'A04 테스트 에이전트 전체 파이프라인 + 기획 브리프 문서 생성(JSON → Word/PDF)',
       en: 'Full A04 Test Agent pipeline + brief document generation (JSON → Word/PDF)',
@@ -238,8 +238,8 @@ export const projects: Project[] = [
       ko: 'Stage 1 XGBoost · Recall 99.84% (n=25,884)',
       en: 'Stage-1 XGBoost · Recall 99.84% (n=25,884)',
     },
-    tabTag: { ko: '팀 · 5명 · Recall 99.84%', en: 'Team · 5 · Recall 99.84%' },
-    team: { solo: false, size: 5 },
+    tabTag: { ko: '팀 · 6명 · Recall 99.84%', en: 'Team · 6 · Recall 99.84%' },
+    team: { solo: false, size: 6 },
     role: {
       ko: 'Stage 1 XGBoost 정적 분류 파이프라인 주도 + 프로젝트 전반 참여',
       en: 'Led the Stage-1 XGBoost static classifier; contributed across the project',
@@ -382,8 +382,8 @@ export const projects: Project[] = [
       ko: '에셋 · 특수 블록 + PPO 강화학습 실험',
       en: 'Assets & special blocks + PPO RL experiments',
     },
-    tabTag: { ko: '팀 · 4명 · PPO 강화학습', en: 'Team · 4 · PPO RL' },
-    team: { solo: false, size: 4 },
+    tabTag: { ko: '팀 · 6명 · PPO 강화학습', en: 'Team · 6 · PPO RL' },
+    team: { solo: false, size: 6 },
     role: {
       ko: '게임 에셋 · 특수 블록 구현 + PPO 강화학습 실험',
       en: 'Game assets & special blocks + PPO reinforcement-learning experiments',
