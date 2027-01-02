@@ -1,60 +1,27 @@
-# 심형준 · HyoungJoon Shim — AX Engineer Portfolio
+# 심형준 · HyoungJoon Shim
 
-Bilingual (KO / EN) static portfolio designed with a **White Minimal · Project-First** showcase layout.
+[한국어 포트폴리오](https://shim-hyoungjoon.github.io/) · [English portfolio](https://shim-hyoungjoon.github.io/?lang=en) · [이력서 PDF](https://shim-hyoungjoon.github.io/HyoungJoon-Shim-Resume-KO.pdf)
 
-## Stack
+Orbit의 테스트 자동화, CueCraft Studio의 오디오 편집, 악성코드 선별 모델을 설계한 과정을 소개합니다. 각 프로젝트에서 구현한 코드와 평가 자료를 확인할 수 있습니다.
 
-- **Vite + React 19 + TypeScript + Tailwind CSS v4**
-- **Pretendard Variable** (`woff2-dynamic-subset`) + **JetBrains Mono Variable**
-- **Project-first layout**: compact profile intro followed immediately by 6 visual project cards with category filters (`All`, `AI & Agents`, `Full-stack`) and deep-dive detail drawers
-- **lucide-react** icons
-- Zero client-side router: shareable URL state uses `?lang=ko|en&project=:id` with `pushState` / `popstate`
+## Development
 
-## Local development
+The site uses React, TypeScript, Vite, Tailwind CSS and locally bundled Pretendard and JetBrains Mono fonts. Use Node 22 and the checked-in lock file.
 
-```bash
-npm install
+```sh
+npm ci
 npm run dev
+npm run typecheck
+npm run build
+npm run preview
 ```
 
-On Windows PowerShell where `.ps1` shims are blocked by ExecutionPolicy, use `npm.cmd` and `npx.cmd`:
+On Windows, use `npm.cmd` when PowerShell blocks the npm script. The GitHub Pages workflow deploys successful builds on pushes to `main`. It sets `VITE_BASE` and `VITE_SITE_URL` for the target.
 
-```powershell
-npm.cmd install
-npm.cmd run dev
-npm.cmd run typecheck
-npm.cmd run build
-npm.cmd run preview
-```
+## Updating the portfolio
 
-## Editing content
-
-All copy lives in typed `{ ko, en }` dictionaries under `src/content/`:
-
-- `src/content/site.ts` — identity, hero, bio, education, AX principles, UI labels, contact
-- `src/content/projects.ts` — the 6 pinned GitHub projects (CueCraft Studio, Orbit, I Can See Your Malware, Pingu Ball, Potato Land, Outstagram)
-- `src/content/kdt.ts` — the 14-module KDT learning archive
-- `src/content/capabilities.ts` — evidence-linked capability matrix
-
-Missing either `ko` or `en` is caught by `tsc --noEmit`.
-
-## GitHub Pages deployment
-
-1. Create a GitHub repository:
-   - User site (recommended, root URL): `Shim-HyoungJoon.github.io`
-   - Or project site: `Portfolio` (URL becomes `https://shim-hyoungjoon.github.io/Portfolio/`)
-2. Push this folder to `main`.
-3. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-4. `.github/workflows/deploy.yml` builds automatically with the correct `VITE_BASE` and `VITE_SITE_URL` for either user site or project repo.
-
-Manual build check for a subpath:
-
-```bash
-VITE_BASE=/Portfolio/ VITE_SITE_URL=https://shim-hyoungjoon.github.io/Portfolio/ npm run build
-```
-
-## Language links
-
-- Korean (default): `/` or `/?lang=ko`
-- English: `/?lang=en`
-- Direct project drawer: `/?lang=en&project=cuecraft`
+- Edit bilingual project entries, personal commit links, measurements and sources in `src/content/projects.ts`. Keep existing IDs for shared links like [Orbit](https://shim-hyoungjoon.github.io/?project=orbit). The first three entries are featured.
+- Update contact details in `src/content/site.ts`, skills in `src/content/capabilities.ts` and the course archive in `src/content/kdt.ts`.
+- Keep the public Korean résumé in `public/HyoungJoon-Shim-Resume-KO.pdf` in sync with the case studies.
+- CueCraft’s EQ comparison runs in the browser with a synthesized, non-musical test impact. It never calls an inference API.
+- Verify both languages, direct project links, back navigation, the image viewer, audio and résumé access after a change.

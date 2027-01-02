@@ -157,23 +157,3 @@ export const kdtPhases: KdtPhase[] = [
     ],
   },
 ]
-
-export const learningSection = {
-  kicker: { ko: '학습 기록 · KDT', en: 'Learning archive · KDT' } satisfies L10n,
-  title: { ko: '공부했던 내용 · KDT 학습 로드맵', en: 'Learning Roadmap · KDT' } satisfies L10n,
-  subtitle: {
-    ko: '코리아AI아카데미 강남점 · 랭체인을 활용한 AI영상 객체 탐지 분석 플랫폼 구축과정 (2026.05 – 2026.12) · 14개 모듈 · 622개 파일',
-    en: 'Korea AI Academy Gangnam · LangChain AI Video Object Detection & Analysis Platform Track (May – Dec 2026) · 14 modules · 622 files',
-  } satisfies L10n,
-  bridgeLabel: { ko: '학습 → 실제 프로젝트 연결', en: 'Study → Shipped projects' } satisfies L10n,
-  bridge: {
-    ko: '09_Nextjs(AGENTS.md · .cursor/rules)와 14_Agent(LangGraph · 멀티에이전트) 실습이 실제 프로젝트로 바로 이어졌습니다.',
-    en: 'Labs in 09_Nextjs (AGENTS.md · .cursor/rules) and 14_Agent (LangGraph · multi-agent) carried directly into shipped projects.',
-  } satisfies L10n,
-  repoLink: { ko: 'KDT 저장소 보기', en: 'Open KDT repo' } satisfies L10n,
-  folderLink: { ko: '폴더 보기', en: 'Open folder' } satisfies L10n,
-  modulesLabel: {
-    ko: (range: string) => `모듈 ${range}`,
-    en: (range: string) => (range.includes('–') ? `Modules ${range}` : `Module ${range}`),
-  },
-}

@@ -1,122 +1,28 @@
-import { about } from '../content/site'
-import { skillGroups, stackSection } from '../content/capabilities'
-import { projectById } from '../content/projects'
-import type { ProjectId } from '../content/types'
+import { ArrowUpRight } from 'lucide-react'
+import { examples } from '../content/capabilities'
 import { useLang } from '../lib/i18n'
+import { useProjectLink } from './ProjectsSection'
 
-type Props = {
-  onOpenProject: (id: ProjectId) => void
-  onJumpToKdt: (moduleNumber: number) => void
-}
-
-/** Compact 2-column About + Education/KDT timeline + Tech Stack block. */
-export function AboutSection({ onOpenProject, onJumpToKdt }: Props) {
-  const { t } = useLang()
-
-  return (
-    <section id="about" className="border-b border-slate-100 bg-slate-50/70">
-      <div className="mx-auto max-w-[1400px] px-5 py-12 sm:px-8 sm:py-14 lg:px-12">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left: Bio + Education & KDT timeline */}
-          <div className="lg:col-span-5">
-            <h2 className="text-[1.35rem] font-bold tracking-tight text-slate-900">
-              {t(about.title)}
-            </h2>
-
-            <div className="mt-4 space-y-3 text-[14.5px] leading-[1.75] text-slate-600">
-              {about.bio.map((p, i) => (
-                <p key={i}>{t(p)}</p>
-              ))}
-            </div>
-
-            <div className="mt-7">
-              <h3 className="mb-3 text-[12px] font-bold uppercase tracking-[0.06em] text-slate-500">
-                {t(about.timelineTitle)}
-              </h3>
-              <ol className="relative space-y-4 border-l border-slate-200 pl-4">
-                {about.timeline.map((item, i) => (
-                  <li key={i} className="relative">
-                    <span
-                      aria-hidden="true"
-                      className={`absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white ${
-                        item.current ? 'bg-accent' : 'bg-slate-300'
-                      }`}
-                    />
-                    <p className="font-mono text-[11px] font-medium text-accent-text">
-                      {t(item.period)}
-                    </p>
-                    <p className="mt-0.5 text-[14px] font-bold text-slate-900">
-                      {t(item.title)}
-                    </p>
-                    <p className="mt-0.5 text-[13px] leading-[1.5] text-slate-600">
-                      {t(item.desc)}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-
-          {/* Right: Scannable 4-group Tech Stack */}
-          <div className="lg:col-span-7">
-            <h2 className="text-[1.35rem] font-bold tracking-tight text-slate-900">
-              {t(about.stackTitle)}
-            </h2>
-            <p className="mt-1 text-[13.5px] text-slate-500">
-              {t(stackSection.intro)}
-            </p>
-
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {skillGroups.map((group) => (
-                <div
-                  key={group.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-4"
-                >
-                  <h3 className="mb-3 text-[13px] font-bold text-slate-900">
-                    {t(group.title)}
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5">
-                    {group.skills.map((skill) => {
-                      const first = skill.evidence[0]
-                      const onClick = () => {
-                        if ('project' in first) onOpenProject(first.project)
-                        else onJumpToKdt(first.kdt)
-                      }
-                      const label =
-                        'project' in first
-                          ? t(projectById(first.project)?.title ?? { ko: first.project, en: first.project })
-                          : `KDT ${String(first.kdt).padStart(2, '0')}`
-                      return (
-                        <button
-                          key={skill.name}
-                          type="button"
-                          onClick={onClick}
-                          title={
-                            skill.viaTeam
-                              ? `${label} (${t(stackSection.viaTeam)})`
-                              : label
-                          }
-                          className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[12px] font-medium text-slate-700 transition-colors hover:border-blue-300 hover:bg-accent-soft hover:text-accent-text"
-                        >
-                          <span>{skill.name}</span>
-                          {skill.viaTeam && (
-                            <span className="font-mono text-[10px] text-slate-500">
-                              *
-                            </span>
-                          )}
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="mt-2.5 text-[11.5px] text-slate-500">
-              * {t(stackSection.viaTeam)}
-            </p>
-          </div>
+export function AboutSection() {
+  const {lang,t}=useLang()
+  const url=useProjectLink()
+  const ko=lang==='ko'
+  return <section id="about" className="about" tabIndex={-1}>
+    <div className="wrap section about-inner">
+      <div><h2>{ko?'소개':'About me'}</h2>
+        <p>{ko?'건축공학을 공부할 때는 복잡한 구조를 도면으로 옮겼습니다. 지금은 AI가 들어가는 업무를 설계할 때 입력부터 결과를 확인하는 사람까지 순서대로 그려 봅니다.':'I studied architectural engineering, where I learned to describe complex structures with drawings. Today I map AI workflows from the first input to the person reviewing the result.'}</p>
+        <p>{ko?'Orbit에서는 테스트가 어떤 요구사항을 확인했는지 추적할 수 있게 했습니다. CueCraft에서는 같은 소리를 다시 생성하지 않고도 편집 전후를 들어볼 수 있게 했습니다.':'In Orbit, I made it possible to trace a test to its requirement. In CueCraft, I built a way to compare edits without regenerating the original sound.'}</p>
+        <div className="education">
+          <div><small>2026.05 – 12</small><strong>{ko?'코리아AI아카데미 강남점 · KDT':'Korea AI Academy, Gangnam · KDT'}</strong>
+            <p>{ko?'랭체인을 활용한 AI영상 객체 탐지 분석 플랫폼 구축과정':'AI video object detection and analysis with LangChain'}</p></div>
+          <div><small>{ko?'학사':'B.S.'}</small><strong>{ko?'서울과학기술대학교 건축공학과':'Architectural Engineering, SeoulTech'}</strong></div>
         </div>
       </div>
-    </section>
-  )
+      <div><h2>{ko?'기술과 적용 사례':'Tools in practice'}</h2>
+        <ul>{examples.map(item=><li key={item.id}>
+          <a data-route href={url(item.id)}><div><strong>{t(item.title)}</strong><p>{item.tools}</p></div><ArrowUpRight size={19}/></a>
+        </li>)}</ul>
+      </div>
+    </div>
+  </section>
 }

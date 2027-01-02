@@ -1,272 +1,88 @@
-import { useLang } from '../lib/i18n'
+import type { ProjectId } from '../content/types'
 
-/**
- * Clean slate/blue schematic for CueCraft Studio's Web UI SPA
- * (verified from src/soundforge/web/static/index.html, #14).
- */
-export function CueCraftSchematic() {
-  const { lang } = useLang()
-  const ko = lang === 'ko'
-
-  return (
-    <figure className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-3">
-      <svg
-        viewBox="0 0 720 410"
-        role="img"
-        aria-label={ko ? 'CueCraft Studio 웹 UI 구조 도면' : 'CueCraft Studio Web UI schematic'}
-        className="h-auto w-full select-none"
-      >
-        <rect x="4" y="4" width="712" height="402" rx="10" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.5" />
-
-        {/* Top header */}
-        <rect x="4" y="4" width="712" height="38" rx="10" fill="#0F172A" />
-        <rect x="4" y="32" width="712" height="10" fill="#0F172A" />
-        <circle cx="22" cy="23" r="5.5" fill="#2563EB" />
-        <text x="36" y="27" fontSize="11" fontWeight="700" fontFamily="var(--font-sans)" fill="#FFFFFF">
-          CueCraft Studio / Unity Project
-        </text>
-        <rect x="330" y="13" width="112" height="20" rx="10" fill="#1E293B" stroke="#2563EB" strokeWidth="1" />
-        <circle cx="342" cy="23" r="3" fill="#60A5FA" />
-        <text x="350" y="26.5" fontSize="9.2" fontFamily="var(--font-mono)" fill="#F8FAFC">
-          MODAL L4 IDLE
-        </text>
-        {[
-          { x: 454, w: 54, label: ko ? '+ 업로드' : '+ Upload' },
-          { x: 514, w: 62, label: ko ? '승인 ZIP' : 'Approved' },
-          { x: 582, w: 62, label: ko ? '취향 학습' : 'Prefs' },
-          { x: 650, w: 54, label: ko ? '설정' : 'Settings' },
-        ].map((b) => (
-          <g key={b.x}>
-            <rect x={b.x} y="13" width={b.w} height="20" rx="5" fill="#1E293B" stroke="#475569" strokeWidth="0.8" />
-            <text x={b.x + b.w / 2} y="26" textAnchor="middle" fontSize="8.8" fontFamily="var(--font-sans)" fill="#E2E8F0">
-              {b.label}
-            </text>
-          </g>
-        ))}
-
-        {/* Sidebar */}
-        <rect x="14" y="52" width="146" height="344" rx="8" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="1" />
-        <text x="24" y="70" fontSize="9" fontWeight="700" fontFamily="var(--font-mono)" fill="#64748B">
-          SOUND SET TREE
-        </text>
-        <rect x="24" y="78" width="126" height="20" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
-        <text x="32" y="91" fontSize="8.5" fontFamily="var(--font-sans)" fill="#94A3B8">
-          {ko ? '검색...' : 'Search...'}
-        </text>
-        <rect x="24" y="110" width="126" height="24" rx="5" fill="#EFF6FF" stroke="#93C5FD" strokeWidth="1" />
-        <text x="32" y="125" fontSize="9" fontWeight="600" fontFamily="var(--font-mono)" fill="#1D4ED8">
-          sfx_hit_metal_v1
-        </text>
-        <line x1="34" y1="134" x2="34" y2="180" stroke="#CBD5E1" strokeWidth="1" />
-        <line x1="34" y1="150" x2="44" y2="150" stroke="#CBD5E1" strokeWidth="1" />
-        <line x1="34" y1="176" x2="44" y2="176" stroke="#CBD5E1" strokeWidth="1" />
-        <text x="48" y="153" fontSize="8.5" fontFamily="var(--font-mono)" fill="#334155">v1.1 EQ crisp</text>
-        <text x="48" y="179" fontSize="8.5" fontFamily="var(--font-mono)" fill="#334155">v1.2 ★ Golden</text>
-        <text x="26" y="210" fontSize="9" fontFamily="var(--font-mono)" fill="#64748B">bgm_forest_loop</text>
-        <text x="26" y="232" fontSize="9" fontFamily="var(--font-mono)" fill="#64748B">amb_rain_soft</text>
-        <rect x="24" y="362" width="126" height="24" rx="6" fill="#0F172A" />
-        <text x="87" y="377" textAnchor="middle" fontSize="9" fontWeight="600" fontFamily="var(--font-sans)" fill="#FFFFFF">
-          {ko ? '+ 새 프로젝트' : '+ New project'}
-        </text>
-
-        {/* Panel 1: Composer + Dry-run Quote */}
-        <rect x="172" y="52" width="534" height="84" rx="8" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
-        <text x="184" y="69" fontSize="9" fontWeight="700" fontFamily="var(--font-mono)" fill="#1D4ED8">
-          01 · COMPOSER + DRY-RUN QUOTE
-        </text>
-        <rect x="444" y="58" width="120" height="16" rx="4" fill="#F1F5F9" />
-        <text x="504" y="69" textAnchor="middle" fontSize="8" fontFamily="var(--font-mono)" fill="#334155">
-          AUTO | SFX | BGM
-        </text>
-        <rect x="184" y="76" width="266" height="24" rx="5" fill="#F8FAFC" stroke="#E2E8F0" />
-        <text x="192" y="91" fontSize="9" fontFamily="var(--font-sans)" fill="#0F172A">
-          {ko ? '묵직한 금속 문이 닫히는 잔향 있는 소리' : 'Heavy metal door slam with short tail'}
-        </text>
-        <rect x="184" y="106" width="266" height="22" rx="5" fill="#EFF6FF" stroke="#93C5FD" strokeDasharray="3 2" />
-        <text x="192" y="120" fontSize="8.2" fontFamily="var(--font-mono)" fill="#1D4ED8">
-          {ko ? '사전 견적: Stable Audio Open · ~$0.01 · MIT/Safe' : 'Quote: Stable Audio Open · ~$0.01 · safe'}
-        </text>
-        <rect x="462" y="76" width="140" height="52" rx="5" fill="#F8FAFC" stroke="#E2E8F0" />
-        <text x="470" y="90" fontSize="7.8" fontFamily="var(--font-mono)" fill="#64748B">KO→EN (Gemini/Ollama)</text>
-        <text x="470" y="104" fontSize="8" fontFamily="var(--font-mono)" fill="#0F172A">“heavy steel vault</text>
-        <text x="470" y="116" fontSize="8" fontFamily="var(--font-mono)" fill="#0F172A">door, crisp foley”</text>
-        <rect x="612" y="76" width="84" height="52" rx="6" fill="#1D4ED8" />
-        <text x="654" y="100" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="var(--font-sans)" fill="#FFFFFF">
-          {ko ? '생성' : 'Generate'}
-        </text>
-        <text x="654" y="114" textAnchor="middle" fontSize="7.8" fontFamily="var(--font-mono)" fill="#DBEAFE">CONFIRM</text>
-
-        {/* Panel 2: Waveform */}
-        <rect x="172" y="146" width="534" height="86" rx="8" fill="#0F172A" />
-        <text x="184" y="162" fontSize="8.8" fontWeight="700" fontFamily="var(--font-mono)" fill="#F8FAFC">
-          02 · #waveCanvas · A/B COMPARE · {ko ? 'LUFS 보정' : 'LUFS NORM'}
-        </text>
-        <g transform="translate(184, 191)">
-          {Array.from({ length: 68 }).map((_, i) => {
-            const h = 4 + Math.abs(Math.sin(i * 0.43) * 18 + Math.cos(i * 0.9) * 8) * (i < 42 ? 1 : 0.45)
-            return (
-              <rect
-                key={i}
-                x={i * 7.4}
-                y={-h / 2}
-                width="3.6"
-                height={h}
-                rx="1.5"
-                fill={i > 12 && i < 34 ? '#3B82F6' : '#CBD5E1'}
-                opacity={i > 12 && i < 34 ? 1 : 0.65}
-              />
-            )
-          })}
-          <line x1="0" y1="0" x2="504" y2="0" stroke="#475569" strokeWidth="0.7" />
-        </g>
-        <text x="184" y="222" fontSize="8.2" fontFamily="var(--font-mono)" fill="#94A3B8">
-          {ko ? '▶ 재생  |  루프  |  3초 이음새 확인  |  구간 리페인트  |  앞 무음 자르기' : '▶ Play  |  Loop  |  3s seam check  |  Inpaint  |  Trim silence'}
-        </text>
-
-        {/* Panel 3: DSP Deck */}
-        <rect x="172" y="242" width="534" height="82" rx="8" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
-        <text x="184" y="259" fontSize="9" fontWeight="700" fontFamily="var(--font-mono)" fill="#1D4ED8">
-          03 · NON-DESTRUCTIVE DSP DECK (100% MATCH PYTHON DSP)
-        </text>
-        <text x="498" y="259" fontSize="8.2" fontFamily="var(--font-mono)" fill="#64748B">
-          {ko ? '[길이] [EQ·음색] [컴프] [고급]' : '[Trim] [EQ] [Comp] [Adv]'}
-        </text>
-        <rect x="184" y="268" width="248" height="46" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
-        <path
-          d="M 192 302 C 218 302, 232 282, 260 282 C 292 282, 314 295, 344 278 C 368 265, 394 282, 424 300"
-          fill="none"
-          stroke="#2563EB"
-          strokeWidth="2"
-        />
-        <text x="192" y="309" fontSize="7.5" fontFamily="var(--font-mono)" fill="#64748B">
-          #eqCanvas · 3-band EQ · HPF/LPF · Bypass
-        </text>
-        {['GAIN', 'LOW', 'MID', 'HIGH'].map((lbl, i) => (
-          <g key={lbl} transform={`translate(${448 + i * 38}, 270)`}>
-            <line x1="12" y1="4" x2="12" y2="32" stroke="#CBD5E1" strokeWidth="2" />
-            <circle cx="12" cy={10 + (i % 3) * 8} r="4" fill="#0F172A" />
-            <text x="12" y="42" textAnchor="middle" fontSize="7.5" fontFamily="var(--font-mono)" fill="#64748B">
-              {lbl}
-            </text>
-          </g>
-        ))}
-        <rect x="608" y="274" width="88" height="34" rx="6" fill="#0F172A" />
-        <text x="652" y="294" textAnchor="middle" fontSize="8.5" fontWeight="600" fontFamily="var(--font-sans)" fill="#FFFFFF">
-          {ko ? '새 버전 저장' : 'Save version'}
-        </text>
-
-        {/* Panel 4: QA & Export */}
-        <rect x="172" y="334" width="534" height="62" rx="8" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
-        <text x="184" y="351" fontSize="9" fontWeight="700" fontFamily="var(--font-mono)" fill="#0F172A">
-          04 · FEEDBACK, DSP QA &amp; UNITY EXPORT
-        </text>
-        {[
-          { x: 184, w: 120, t1: 'QA READOUT', t2: 'Peak · dBTP · LUFS' },
-          { x: 314, w: 128, t1: 'HITL FEEDBACK', t2: '★ Anchor · DPO JSONL' },
-          { x: 452, w: 124, t1: 'COMPLIANCE', t2: 'Provenance MD/JSON' },
-        ].map((box) => (
-          <g key={box.x}>
-            <rect x={box.x} y="358" width={box.w} height="29" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
-            <text x={box.x + 8} y="370" fontSize="7.5" fontWeight="700" fontFamily="var(--font-mono)" fill="#1D4ED8">
-              {box.t1}
-            </text>
-            <text x={box.x + 8} y="381" fontSize="8" fontFamily="var(--font-sans)" fill="#475569">
-              {box.t2}
-            </text>
-          </g>
-        ))}
-        <rect x="586" y="358" width="110" height="29" rx="5" fill="#1D4ED8" />
-        <text x="641" y="376" textAnchor="middle" fontSize="8.8" fontWeight="700" fontFamily="var(--font-sans)" fill="#FFFFFF">
-          {ko ? 'Unity .meta 내보내기' : 'Unity .meta Export'}
-        </text>
-      </svg>
-      <figcaption className="mt-2 px-1 text-[12px] leading-[1.5] text-slate-500">
-        {ko
-          ? 'CueCraft Studio 웹 UI 구조 도면 — 단일 FastAPI 코어 위에서 CLI · 21-도구 MCP 서버와 같은 기능을 공유합니다.'
-          : 'CueCraft Studio Web UI schematic — backed by the same FastAPI core shared with the CLI and 21-tool MCP server.'}
-      </figcaption>
-    </figure>
-  )
+// Decorative covers. Measurements and actual application screens live in each case study.
+function OrbitGraphic() {
+  return <>
+    <defs>
+      <radialGradient id="sky" cx=".54" cy=".45" r=".74">
+        <stop stopColor="#376cff"/><stop offset=".62" stopColor="#1e46de"/><stop offset="1" stopColor="#102dab"/>
+      </radialGradient>
+      <radialGradient id="planet" cx=".22" cy=".12" r=".92">
+        <stop stopColor="white"/><stop offset=".32" stopColor="#c2e5ff"/><stop offset=".78" stopColor="#6096ff"/><stop offset="1" stopColor="#2b51e4"/>
+      </radialGradient>
+      <linearGradient id="track" x2="1" y2="1">
+        <stop stopColor="#6caaff"/><stop offset=".6" stopColor="white"/><stop offset="1" stopColor="#70e7ff"/>
+      </linearGradient>
+      <pattern id="stars" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r=".65" fill="white" opacity=".26"/></pattern>
+    </defs>
+    <rect width="480" height="240" fill="url(#sky)"/>
+    <rect width="480" height="240" fill="url(#stars)"/>
+    <g transform="translate(240 120) rotate(-24)" fill="none">
+      {[84,105,138,186,248,320].map((r,i)=><ellipse key={r} rx={r} ry={r*.41} stroke="white" strokeOpacity={i===2?.65:.24} strokeWidth={i===2?1.4:.8}/>)}
+      <ellipse rx="116" ry="47" transform="rotate(90)" stroke="#cbe0ff" strokeOpacity=".8"/>
+      <circle r="53" fill="url(#planet)" stroke="#acdbff"/>
+      <path d="M-138 0a138 56.6 0 0 0 276 0" stroke="url(#track)" strokeWidth="3.5"/>
+      <path d="M0 -116a47 116 0 0 0 0 232" stroke="#effdff" strokeWidth="1.6"/>
+      <circle cx="138" r="10" fill="url(#planet)"/><circle cx="-95" cy="41" r="6" fill="white"/>
+      <circle cx="-44" cy="-41" r="5" fill="white"/><circle cx="-183" cy="-13" r="4" fill="#64eeff"/>
+    </g>
+  </>
 }
 
-/**
- * Internal T01–T04 schematic for Orbit's A04 Test Agent
- * (verified from backend/agents/a04_tester.py & A04/{schemas,planning,generation}.py, #14).
- */
-export function OrbitA04Schematic() {
-  const { lang } = useLang()
-  const ko = lang === 'ko'
+function SoundGraphic() {
+  return <>
+    <defs>
+      <linearGradient id="audio-bg" x2=".9" y2=".5"><stop stopColor="#131833"/><stop offset="1" stopColor="#101225"/></linearGradient>
+      <linearGradient id="sound" gradientUnits="userSpaceOnUse" x1="0" x2="480">
+        <stop stopColor="#4b6fd4"/><stop offset=".32" stopColor="#79edff"/><stop offset=".55" stopColor="#ac98ff"/><stop offset=".83" stopColor="#e89dfd"/><stop offset="1" stopColor="#775ac7"/>
+      </linearGradient>
+      <pattern id="lines" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#8895e8" opacity=".16"/></pattern>
+    </defs>
+    <rect width="480" height="240" fill="url(#audio-bg)"/><rect width="480" height="240" fill="url(#lines)"/>
+    <path d="M0 120H480" stroke="#555375"/>
+    <g stroke="url(#sound)" fill="none">
+      {Array.from({length:121}, (_,i)=>{
+        const wave = (k:number,w:number) => Math.exp(-(((i-k)/w)**2))
+        const y = 3+(84*wave(43,12)+52*wave(73,10)+27*wave(91,6)+21*wave(21,7))*(.46+.54*Math.abs(Math.cos(i*3.85)*Math.cos(i*.13)))
+        return <path key={i} d={'M'+4*i+' '+(120-y)+'v'+2*y} strokeWidth="2.6" strokeLinecap="round"/>
+      })}
+      {Array.from({length:10},(_,i)=><path key={i} strokeOpacity=".22" d={'M0 128 Q100 '+(120-i*7)+' 165 '+(105+i*6)+' T310 '+(125-i*6)+' T480 124'}/>)}
+    </g>
+    <path d="M262 24V214" stroke="white" opacity=".8"/><path d="M257 24h10v7l-5 5-5-5z" fill="white"/>
+    <g stroke="#9497c2" opacity=".65">{Array.from({length:60},(_,i)=><path key={i} d={'M'+8*i+' 216v'+(i%5===0?-8:-3)}/>)}</g>
+  </>
+}
 
-  const stages = [
-    { id: 'T01', title: ko ? '계획 (Plan)' : 'Plan', file: 'planning.py · schemas.py', body: ko ? 'AC 파싱 → TestPlan' : 'AC → TestPlan schema' },
-    { id: 'T02', title: ko ? '생성 (Generate)' : 'Generate', file: 'generation.py', body: ko ? '멀티 LLM + ast.parse' : 'Multi-LLM + ast.parse' },
-    { id: 'T03', title: ko ? '안전 병합 (Merge)' : 'Safe Merge', file: 'Workspace MCP', body: ko ? 'ast.dump · SHA-256 캐시' : 'ast.dump · SHA-256 cache' },
-    { id: 'T04', title: ko ? '실행 · 진단' : 'Run & Diagnose', file: 'a04_tester.py', body: ko ? 'Docker pytest → JUnit/AC' : 'Docker pytest → JUnit/AC' },
-  ]
+function ScanGraphic() {
+  return <>
+    <defs>
+      <linearGradient id="teal" x2="1" y2="1"><stop stopColor="#d4f8f3"/><stop offset="1" stopColor="#83d6dd"/></linearGradient>
+      <linearGradient id="glass" x2=".9" y2=".75"><stop stopColor="#3ce3cf"/><stop offset="1" stopColor="#047895"/></linearGradient>
+      <linearGradient id="paper" x2=".9" y2=".8"><stop stopColor="white"/><stop offset="1" stopColor="#d3faff"/></linearGradient>
+      <pattern id="tiles" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 20L40 0 80 20 40 40Z" fill="none" stroke="#148595" opacity=".17" strokeWidth=".8"/></pattern>
+    </defs>
+    <rect width="480" height="240" fill="url(#teal)"/><rect width="480" height="240" fill="url(#tiles)"/>
+    <g fill="none" stroke="#379daa" strokeDasharray="4 4"><path d="M60 190l192-96 168 84M70 55l200 100 131-65"/></g>
+    <g strokeLinejoin="round" transform="translate(237 120)">
+      {[48,23,0].map((y,i)=><g key={y} transform={'translate(0 '+(y-22)+')'}>
+        <path d="M-112 0v7L0 63 112 7V0Z" fill={i===2?'#73bec8':'#057e8c'}/>
+        <path d="M-112 0L0-56 112 0 0 56Z" fill={i===2?'url(#paper)':'url(#glass)'} stroke="white" strokeWidth="1.7"/>
+        {i<2&&<path d="M-91 0L0 45 92 0" fill="none" stroke="#95ffed"/>}
+      </g>)}
+      <g transform="matrix(1 .5 -1 .5 0 -22)" fill="#43a6b8">
+        <rect x="-32" y="-29" width="23" height="23" rx="3" fill="#03758a"/>
+        <path d="M0-27h32v5H0zm0 12h22v5H0zM-32 4h64v5h-64zm0 12h54v5h-54z"/>
+      </g>
+      <g transform="translate(65 -31)">
+        <path d="M0-29Q13-16 35-14V8Q35 35 0 51Q-35 35-35 8V-14Q-13-16 0-29Z" fill="#075770" stroke="#f2fffe" strokeWidth="3"/>
+        <path d="M-14 8l10 10L15-2" stroke="#72ffda" strokeWidth="6" fill="none" strokeLinecap="round"/>
+      </g>
+    </g>
+  </>
+}
 
-  return (
-    <figure className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-3">
-      <svg
-        viewBox="0 0 720 198"
-        role="img"
-        aria-label={ko ? 'Orbit A04 테스트 에이전트 내부 구조' : 'Orbit A04 Test Agent internal flow'}
-        className="h-auto w-full select-none"
-      >
-        <defs>
-          <marker id="a04-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB" />
-          </marker>
-        </defs>
-
-        <text x="16" y="24" fontSize="10" fontWeight="700" fontFamily="var(--font-mono)" fill="#1D4ED8">
-          A04 TEST AGENT — INTERNAL PIPELINE (OWNED BY HYOUNGJOON SHIM)
-        </text>
-        <line x1="16" y1="34" x2="704" y2="34" stroke="#E2E8F0" strokeWidth="1" />
-
-        {stages.map((s, i) => {
-          const x = 16 + i * 176
-          return (
-            <g key={s.id}>
-              <rect x={x} y="48" width="154" height="82" rx="8" fill="#FFFFFF" stroke="#93C5FD" strokeWidth="1.5" />
-              <rect x={x} y="48" width="154" height="24" rx="8" fill="#1D4ED8" />
-              <rect x={x} y="62" width="154" height="10" fill="#1D4ED8" />
-              <text x={x + 10} y="64" fontSize="10" fontWeight="700" fontFamily="var(--font-mono)" fill="#FFFFFF">
-                {s.id} · {s.title}
-              </text>
-              <text x={x + 10} y="91" fontSize="9.2" fontFamily="var(--font-mono)" fill="#64748B">
-                {s.file}
-              </text>
-              <text x={x + 10} y="112" fontSize="10" fontWeight="600" fontFamily="var(--font-sans)" fill="#0F172A">
-                {s.body}
-              </text>
-              {i < 3 && (
-                <line x1={x + 154} y1="89" x2={x + 174} y2="89" stroke="#2563EB" strokeWidth="2" markerEnd="url(#a04-arrow)" />
-              )}
-            </g>
-          )
-        })}
-
-        <path
-          d="M 621 130 L 621 164 L 93 164 L 93 152"
-          fill="none"
-          stroke="#64748B"
-          strokeWidth="1.4"
-          strokeDasharray="4 4"
-        />
-        <rect x="200" y="152" width="320" height="24" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
-        <text x="360" y="168" textAnchor="middle" fontSize="9.5" fontFamily="var(--font-mono)" fill="#334155">
-          {ko ? '실패 시 LLM 원인 진단 → A03 코드 에이전트 피드백' : 'On failure: LLM root-cause diagnostics → A03 Code Agent'}
-        </text>
-        <rect x="16" y="152" width="154" height="24" rx="6" fill="#FFFFFF" stroke="#0F172A" />
-        <text x="93" y="168" textAnchor="middle" fontSize="9.2" fontWeight="600" fontFamily="var(--font-mono)" fill="#0F172A">
-          → A03 / Playwright E2E
-        </text>
-      </svg>
-      <figcaption className="mt-2 px-1 text-[12px] leading-[1.5] text-slate-500">
-        {ko
-          ? 'Orbit의 A04 테스트 에이전트 내부 구조 (backend/agents/a04_tester.py · A04/{schemas,planning,generation}.py).'
-          : 'Internal architecture of Orbit’s A04 Test Agent (backend/agents/a04_tester.py · A04/{schemas,planning,generation}.py).'}
-      </figcaption>
-    </figure>
-  )
+export function ProjectCover({id}:{id:ProjectId}) {
+  return <svg className="cover" preserveAspectRatio="xMidYMid slice" viewBox="0 0 480 240" aria-hidden="true" focusable="false">
+    {id==='orbit'?<OrbitGraphic/>:id==='cuecraft'?<SoundGraphic/>:<ScanGraphic/>}
+  </svg>
 }
